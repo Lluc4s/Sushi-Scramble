@@ -1,6 +1,5 @@
 extends Control
-
-signal smaller_sushi_order_appended
+class_name ReadyQueue
 
 @export var _queue_item_scene: PackedScene
 @onready var _queue_container = $HBoxContainer/QueueBox/QueueContainer
