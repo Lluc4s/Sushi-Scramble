@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://c1wc7hdj0ustx"]
+
+[ext_resource type="Script" uid="uid://daws8kd0cmyn" path="res://scripts/main_menu.gd" id="1_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://d2x23mqyhugec" path="res://assets/background/main_menu_bg.jpg" id="1_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://8p8ttl8w2drx" path="res://assets/sushi_scramble_logo.png" id="1_l6cm7"]
+[ext_resource type="AudioStream" uid="uid://dsjl7cbs3lwmi" path="res://assets/audio/music/prettysleepy-koto-traditional-japanese-music-264711.mp3" id="4_wu84c"]
+[ext_resource type="AudioStream" uid="uid://b6qfn6vlw2ke3" path="res://assets/audio/sfx/ui_button_press.mp3" id="5_8ln24"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bqqt6"]
+texture = ExtResource("1_ekxnf")
+modulate_color = Color(0.39883783, 0.33538353, 0.12089727, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekxnf"]
+bg_color = Color(0.99607843, 0.5764706, 0.050980393, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wu84c"]
+bg_color = Color(0.9764706, 0.28235295, 0.15686275, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
+bg_color = Color(0.98039216, 0.40784314, 0.039215688, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6cm7"]
+bg_color = Color(0.8862745, 0.20392157, 0.09019608, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+shadow_size = 17
+shadow_offset = Vector2(20, 0)
+
+[sub_resource type="Animation" id="Animation_wu84c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/ColorRect:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/ColorRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_8ln24"]
+resource_name = "fade_out"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/ColorRect:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/ColorRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rtw2f"]
+_data = {
+&"RESET": SubResource("Animation_wu84c"),
+&"fade_out": SubResource("Animation_8ln24")
+}
+
+[node name="MainMenu" type="Control" unique_id=85845992]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_bqqt6")
+
+[node name="Panel" type="Panel" parent="." unique_id=401280205]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_bqqt6")
+
+[node name="Logo" type="TextureRect" parent="." unique_id=1347131950]
+custom_minimum_size = Vector2(500, 300)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.20146999
+anchor_top = 0.0359375
+anchor_right = 0.79853
+anchor_bottom = 0.6529515
+offset_bottom = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_l6cm7")
+expand_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=332933672]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3046875
+anchor_top = 0.61388886
+anchor_right = 0.6953125
+anchor_bottom = 0.8972222
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 27
+metadata/_edit_use_anchors_ = true
+
+[node name="StartButton" type="Button" parent="ButtonsContainer" unique_id=401971315]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wu84c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "Start"
+
+[node name="OptionsButton" type="Button" parent="ButtonsContainer" unique_id=1619729504]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_l6cm7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "Options"
+
+[node name="ExitButton" type="Button" parent="ButtonsContainer" unique_id=770621609]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_l6cm7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "Exit
+"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1612899715]
+libraries/ = SubResource("AnimationLibrary_rtw2f")
+
+[node name="ColorRect" type="ColorRect" parent="AnimationPlayer" unique_id=1460824215]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=572296300]
+stream = ExtResource("4_wu84c")
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
+
+[node name="ClickSFX" type="AudioStreamPlayer" parent="." unique_id=170616494]
+stream = ExtResource("5_8ln24")
+bus = &"Music"
+
+[connection signal="pressed" from="ButtonsContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="ButtonsContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="ButtonsContainer/ExitButton" to="." method="_on_exit_button_pressed"]

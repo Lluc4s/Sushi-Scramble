@@ -1,0 +1,296 @@
+[gd_scene format=3 uid="uid://dimnrcu7x4soh"]
+
+[ext_resource type="Script" uid="uid://d1vdcugwx3iem" path="res://scripts/game.gd" id="1_gee14"]
+[ext_resource type="Texture2D" uid="uid://dhuey6aikvk2r" path="res://assets/background/sushi_background.png" id="2_gee14"]
+[ext_resource type="PackedScene" uid="uid://diyr6mkvt2rew" path="res://scenes/scheduling_manager.tscn" id="3_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://dtedskagvlpkj" path="res://scenes/hud.tscn" id="4_gee14"]
+[ext_resource type="PackedScene" uid="uid://04ond80bvx2a" path="res://scenes/menu.tscn" id="5_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://d0mjtqaq7rjmg" path="res://scenes/algorithm_selector.tscn" id="6_kvuet"]
+[ext_resource type="PackedScene" uid="uid://cqe7ke5b84f3a" path="res://scenes/tutorial.tscn" id="9_kvpfn"]
+[ext_resource type="AudioStream" uid="uid://blojf4s5snkfn" path="res://assets/audio/sfx/negative_beeps.mp3" id="10_kvpfn"]
+[ext_resource type="AudioStream" uid="uid://c0eao3d13kgxl" path="res://assets/audio/music/kaazoom-koto-dance-full-version-upbeat-japanese-music-369875.mp3" id="10_vtaks"]
+[ext_resource type="AudioStream" uid="uid://b62nvoiqngb6" path="res://assets/audio/sfx/game_countdown.mp3" id="11_kvpfn"]
+[ext_resource type="AudioStream" uid="uid://b6qfn6vlw2ke3" path="res://assets/audio/sfx/ui_button_press.mp3" id="12_dinhu"]
+
+[sub_resource type="Animation" id="Animation_kvuet"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/Label:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(550.5, 291.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimationPlayer/Label:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimationPlayer/CountdownSFX:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_dinhu"]
+resource_name = "countdown"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 1.4, 2.4, 3.4, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["", "3", "2", "1", "GO!", ""]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/Label:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.35, 0.45, 0.55, 1.25, 1.35, 1.45, 1.55, 2.25, 2.35, 2.45, 2.55, 3.25, 3.35, 3.45, 3.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(537, 291.5), Vector2(537, 291.5), Vector2(547, 291.5), Vector2(527, 291.5), Vector2(537, 291.5), Vector2(537, 291.5), Vector2(547, 291.5), Vector2(527, 291.5), Vector2(537, 291.5), Vector2(537, 291.5), Vector2(547, 291.5), Vector2(527, 291.5), Vector2(537, 291.5), Vector2(537, 291.5), Vector2(547, 291.5), Vector2(527, 291.5), Vector2(537, 291.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimationPlayer/Label:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimationPlayer/CountdownSFX:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_vtaks"]
+resource_name = "fade_in"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/ColorRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_kvpfn"]
+resource_name = "fade_out"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/ColorRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kvpfn"]
+_data = {
+&"RESET": SubResource("Animation_kvuet"),
+&"countdown": SubResource("Animation_dinhu"),
+&"fade_in": SubResource("Animation_vtaks"),
+&"fade_out": SubResource("Animation_kvpfn")
+}
+
+[node name="Game" type="Control" unique_id=341102953]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gee14")
+
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=66353337]
+custom_minimum_size = Vector2(1280, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.090277776
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(800, 500)
+size_flags_horizontal = 3
+texture = ExtResource("2_gee14")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=995123331]
+
+[node name="SchedulingManager" parent="." unique_id=712345737 instance=ExtResource("3_u5sy4")]
+layout_mode = 1
+
+[node name="HUD" parent="." unique_id=1043910246 instance=ExtResource("4_gee14")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.090277776
+offset_left = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+metadata/_edit_use_anchors_ = true
+
+[node name="AlgorithmSelector" parent="." unique_id=132285880 instance=ExtResource("6_kvuet")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8046875
+anchor_top = 0.80138886
+anchor_right = 0.9820312
+anchor_bottom = 0.96805555
+metadata/_edit_use_anchors_ = true
+
+[node name="Menu" parent="." unique_id=2115404276 instance=ExtResource("5_0tnpc")]
+layer = 2
+visible = false
+
+[node name="Tutorial" parent="." unique_id=1681086954 instance=ExtResource("9_kvpfn")]
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1056697751]
+reset_on_save = false
+libraries/ = SubResource("AnimationLibrary_kvpfn")
+
+[node name="ColorRect" type="ColorRect" parent="AnimationPlayer" unique_id=1158706912]
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="AnimationPlayer" unique_id=759491433]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -89.5
+offset_top = -68.5
+offset_right = 116.5
+offset_bottom = 68.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 100
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CountdownSFX" type="AudioStreamPlayer" parent="AnimationPlayer" unique_id=590083824]
+stream = ExtResource("11_kvpfn")
+bus = &"SFX"
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1889884467]
+stream = ExtResource("10_vtaks")
+volume_db = -10.0
+bus = &"Music"
+
+[node name="GameOverSFX" type="AudioStreamPlayer" parent="." unique_id=1411670052]
+stream = ExtResource("10_kvpfn")
+bus = &"SFX"
+
+[node name="ButtonClickSFX" type="AudioStreamPlayer" parent="." unique_id=770273112]
+stream = ExtResource("12_dinhu")
+bus = &"SFX"
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="order_failed" from="SchedulingManager" to="." method="_on_scheduling_manager_order_failed"]
+[connection signal="order_succeeded" from="SchedulingManager" to="." method="_on_scheduling_manager_order_succeeded"]
+[connection signal="game_over" from="HUD" to="." method="_on_hud_game_over"]
+[connection signal="pause_button_pressed" from="HUD" to="." method="_on_hud_pause_button_pressed"]
+[connection signal="algorithm_changed" from="AlgorithmSelector" to="." method="_on_algorithm_selector_algorithm_changed"]
+[connection signal="round_robin_quantum_changed" from="AlgorithmSelector" to="." method="_on_algorithm_selector_round_robin_quantum_changed"]
+[connection signal="close_button_presssed" from="Menu" to="." method="_on_menu_close_button_presssed"]
+[connection signal="quit_button_presssed" from="Menu" to="." method="_on_menu_quit_button_presssed"]
+[connection signal="restart_button_presssed" from="Menu" to="." method="_on_menu_restart_button_presssed"]
+[connection signal="tutorial" from="Menu" to="." method="_on_menu_tutorial"]

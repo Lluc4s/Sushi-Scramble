@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://d2ecdce6dq78y"]
+
+[sub_resource type="Gradient" id="Gradient_ta3k2"]
+offsets = PackedFloat32Array(0.2764977, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8bpfw"]
+gradient = SubResource("Gradient_ta3k2")
+
+[sub_resource type="Curve" id="Curve_7k8vt"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_im88i"]
+curve = SubResource("Curve_7k8vt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kp605"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 101.729996
+initial_velocity_max = 344.31
+gravity = Vector3(0, 0, 0)
+scale_max = 10.0
+scale_curve = SubResource("CurveTexture_im88i")
+color_ramp = SubResource("GradientTexture1D_8bpfw")
+
+[node name="CompleteParticles" type="GPUParticles2D" unique_id=1056118678]
+emitting = false
+amount = 50
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_kp605")

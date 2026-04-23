@@ -1,0 +1,829 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://dbs4435dsf3ry" path="res://addons/dialogue_manager/dialogue_resource.gd" id="1_w7xo2"]
+
+[resource]
+script = ExtResource("1_w7xo2")
+using_states = PackedStringArray()
+titles = {
+"ask": "1",
+"choose_algorithm": "17",
+"learn_another_algorithm_or_start_game": "100",
+"learn_fcfs": "35",
+"learn_priority": "77",
+"learn_rr": "87",
+"learn_srjf": "64",
+"start": "8"
+}
+character_names = PackedStringArray("Tutorial?", "Welcome!", "Game Play", "Before We Start", "Choose Algorithm", "FCFS?", "Good When?", "Example", "Try it", "Observation", "Avoid When?", "Summary", "SRJF?", "Note", "Priority?", "RR?", "⚙️ Quantum Control", "What\'s Next?", "Choose", "Tips")
+first_title = "0"
+lines = {
+"0": {
+&"id": "0",
+&"next_id": "1",
+&"type": "title"
+},
+"1": {
+&"character": "Tutorial?",
+&"id": "1",
+&"next_id": "2",
+&"text": "Please select yes or no",
+&"type": "dialogue"
+},
+"10": {
+&"character": "Game Play",
+&"id": "10",
+&"next_id": "11",
+&"text": "Just like in real CPU scheduling.[br]An order's wait timer [color=#812676]pauses[/color] while it's being cooked, [br][wait=1]but it keeps [color=#812676]ticking[/color] while it sits in the queue!",
+&"type": "dialogue"
+},
+"100": {
+&"character": "What's Next?",
+&"id": "100",
+&"next_id": "101",
+&"text": "[[Congratulations!|Great job!|Nice!]], You just saw how the algorithm handles orders.",
+&"type": "dialogue"
+},
+"101": {
+&"character": "Choose",
+&"id": "101",
+&"next_id": "102",
+&"text": "Want to learn another algorithm?[br][color=#812676]or[/color][br]Are you ready to jump in?",
+&"type": "dialogue"
+},
+"102": {
+&"id": "102",
+&"next_id": "103",
+&"responses": PackedStringArray("102", "104"),
+&"text": "Learn Another Algorithm",
+&"type": "response"
+},
+"103": {
+&"id": "103",
+&"is_snippet": false,
+&"next_id": "17",
+&"next_id_after": "",
+&"type": "goto"
+},
+"104": {
+&"id": "104",
+&"next_id": "105",
+&"text": "I'm ready!",
+&"type": "response"
+},
+"105": {
+&"character": "What's Next?",
+&"id": "105",
+&"next_id": "106",
+&"text": "[[Congratulations!|Great job!|Nice!]], You’ve seen how each scheduling algorithm works .",
+&"type": "dialogue"
+},
+"106": {
+&"character": "Tips",
+&"id": "106",
+&"next_id": "107",
+&"text": "Watch the queue closely — switch algorithms when the situation changes.[wait=1] Short orders piling up? Use SJF. VIPs arriving? Switch to Priority. Mixed chaos? Round Robin keeps everything alive. Good Luck!",
+&"type": "dialogue"
+},
+"107": {
+&"id": "107",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"function": "_start_game",
+&"i": 3,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 15,
+&"type": &"parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "108",
+&"type": "mutation"
+},
+"108": {
+&"id": "108",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"11": {
+&"character": "Game Play",
+&"id": "11",
+&"next_id": "12",
+&"text": "The faster you serve, the more wait time remains[br]and the [color=#812676]higher[/color] your score! [br][wait=1]Longer orders are worth [color=#812676]more points[/color], so don't let them starve!",
+&"type": "dialogue"
+},
+"110": {
+&"id": "110",
+&"next_id": "111",
+&"type": ""
+},
+"111": {
+&"id": "111",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"12": {
+&"character": "Game Play",
+&"id": "12",
+&"next_id": "13",
+&"text": "If wait time runs out before it's served, you lose a life ❤️. [br][wait=1]You have [color=#812676]5 lives[/color]. Don't let them run out!",
+&"type": "dialogue"
+},
+"13": {
+&"character": "Before We Start",
+&"id": "13",
+&"next_id": "14",
+&"text": "Let's learn how each scheduling algorithm work.",
+&"type": "dialogue"
+},
+"14": {
+&"id": "14",
+&"is_snippet": false,
+&"next_id": "17",
+&"next_id_after": "",
+&"type": "goto"
+},
+"15": {
+&"id": "15",
+&"next_id": "16",
+&"type": ""
+},
+"16": {
+&"id": "16",
+&"next_id": "17",
+&"type": "title"
+},
+"17": {
+&"character": "Choose Algorithm",
+&"id": "17",
+&"next_id": "18",
+&"text": "Select an algorithm above to continue.",
+&"type": "dialogue"
+},
+"18": {
+&"id": "18",
+&"next_id": "35",
+&"responses": PackedStringArray("18", "19", "20", "21"),
+&"text": "First Come First Serve (FCFS)",
+&"type": "response"
+},
+"19": {
+&"id": "19",
+&"next_id": "64",
+&"text": "Shortest Remaining Job First (SRJF)",
+&"type": "response"
+},
+"2": {
+&"id": "2",
+&"next_id": "8",
+&"responses": PackedStringArray("2", "3"),
+&"text": "Yes",
+&"type": "response"
+},
+"20": {
+&"id": "20",
+&"next_id": "77",
+&"text": "Priority",
+&"type": "response"
+},
+"21": {
+&"id": "21",
+&"next_id": "87",
+&"text": "Round Robin (RR)",
+&"type": "response"
+},
+"22": {
+&"id": "22",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"23": {
+&"id": "23",
+&"next_id": "24",
+&"type": ""
+},
+"24": {
+&"id": "24",
+&"next_id": "25",
+&"text": "\"\"\" (types.gd)",
+&"type": "dialogue"
+},
+"25": {
+&"id": "25",
+&"next_id": "31",
+&"text": "enum ALGORITHM {
+FCFS = 1,
+SJF = 2,
+SRJF = 3,
+PRIORITY = 4,
+RR = 5",
+&"type": "dialogue"
+},
+"3": {
+&"id": "3",
+&"next_id": "4",
+&"text": "No",
+&"type": "response"
+},
+"31": {
+&"id": "31",
+&"next_id": "32",
+&"text": "}",
+&"type": "dialogue"
+},
+"32": {
+&"id": "32",
+&"next_id": "34",
+&"text": "\"\"\"",
+&"type": "dialogue"
+},
+"33": {
+&"id": "33",
+&"next_id": "34",
+&"type": ""
+},
+"34": {
+&"id": "34",
+&"next_id": "35",
+&"type": "title"
+},
+"35": {
+&"character": "FCFS?",
+&"id": "35",
+&"next_id": "36",
+&"text": "First Come, First Serve.[br]Orders are cooked in the exact order they arrive.[br]No switching.",
+&"type": "dialogue"
+},
+"36": {
+&"character": "Good When?",
+&"id": "36",
+&"next_id": "37",
+&"text": "Orders arrive [color=#812676]one by one[/color] and take [color=#812676]similar time[/color].[br]Nothing gets stuck waiting too long.",
+&"type": "dialogue"
+},
+"37": {
+&"character": "Example",
+&"id": "37",
+&"next_id": "38",
+&"text": "3 orders arrive one after another, all around 4–6 seconds.[br]FCFS handles this smoothly.[br]All customers get served!",
+&"type": "dialogue"
+},
+"38": {
+&"character": "Try it",
+&"id": "38",
+&"next_id": "39",
+&"text": "Select [color=#812676]FCFS[/color] and watch the queue.",
+&"type": "dialogue"
+},
+"39": {
+&"id": "39",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"function": "demo",
+&"i": 3,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 8,
+&"type": &"number",
+&"value": 1
+}, {
+&"i": 9,
+&"type": &"parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "40",
+&"type": "mutation"
+},
+"4": {
+&"id": "4",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"function": "_start_game",
+&"i": 3,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 15,
+&"type": &"parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "5",
+&"type": "mutation"
+},
+"40": {
+&"character": "Observation",
+&"id": "40",
+&"next_id": "41",
+&"text": "Each order fully finishes before the next one starts.",
+&"type": "dialogue"
+},
+"41": {
+&"character": "Avoid When?",
+&"id": "41",
+&"next_id": "42",
+&"text": "A long order arrives first with short ones behind it.[br]The short ones lose patience while waiting.",
+&"type": "dialogue"
+},
+"42": {
+&"character": "Example",
+&"id": "42",
+&"next_id": "43",
+&"text": "Salmon (14s) arrives first, then Tamago (5s) and Cucumber (4s).[br]The short orders expire before they even start.",
+&"type": "dialogue"
+},
+"43": {
+&"id": "43",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"function": "show_limitation",
+&"i": 3,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 19,
+&"type": &"number",
+&"value": 1
+}, {
+&"i": 20,
+&"type": &"parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "44",
+&"type": "mutation"
+},
+"44": {
+&"character": "Summary",
+&"id": "44",
+&"next_id": "45",
+&"text": "Simple and reliable, but dangerous if long orders block the queue.",
+&"type": "dialogue"
+},
+"45": {
+&"id": "45",
+&"is_snippet": false,
+&"next_id": "100",
+&"next_id_after": "",
+&"type": "goto"
+},
+"5": {
+&"id": "5",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"6": {
+&"id": "6",
+&"next_id": "7",
+&"type": ""
+},
+"62": {
+&"id": "62",
+&"next_id": "63",
+&"type": ""
+},
+"63": {
+&"id": "63",
+&"next_id": "64",
+&"type": "title"
+},
+"64": {
+&"character": "SRJF?",
+&"id": "64",
+&"next_id": "65",
+&"text": "Shortest Remaining Job First.[br]Similar to Shortest Job First (SJF).[br]Always cooks the shortest order next, [color=#812676]but[/color] can switch mid-cooking if a shorter order appears.",
+&"type": "dialogue"
+},
+"65": {
+&"character": "Note",
+&"id": "65",
+&"next_id": "66",
+&"text": "SRJF is a [color=#812676]preemptive[/color] version of SJF. Since orders arrive continuously, SJF would just let shorter arrivals sit in the queue while a longer order finishes. So rather than offer both, we only include SRJF to keep the algorithm selector meaningful.",
+&"type": "dialogue"
+},
+"66": {
+&"character": "Good When?",
+&"id": "66",
+&"next_id": "67",
+&"text": "Orders arrive [color=#812676]together / continuously[/color] with mixed prep times.[br]Switching to shorter ones keeps things moving fast.",
+&"type": "dialogue"
+},
+"67": {
+&"character": "Example",
+&"id": "67",
+&"next_id": "68",
+&"text": "Salmon (14s) is cooking, then Tamago (5s) and Cucumber (4s). SRJF pauses Salmon instantly and finishes shorter ones first.",
+&"type": "dialogue"
+},
+"68": {
+&"character": "Try it",
+&"id": "68",
+&"next_id": "69",
+&"text": "Select [color=#812676]SRJF[/color] and watch orders get interrupted.",
+&"type": "dialogue"
+},
+"69": {
+&"id": "69",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"function": "demo",
+&"i": 3,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 8,
+&"type": &"number",
+&"value": 3
+}, {
+&"i": 9,
+&"type": &"parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "70",
+&"type": "mutation"
+},
+"7": {
+&"id": "7",
+&"next_id": "8",
+&"type": "title"
+},
+"70": {
+&"character": "Observation",
+&"id": "70",
+&"next_id": "71",
+&"text": "Notice how a newly arrived short order immediately interrupts the current one.[br]The chef always works on whatever finishes [color=#812676]fastest[/color].",
+&"type": "dialogue"
+},
+"71": {
+&"character": "Avoid When?",
+&"id": "71",
+&"next_id": "72",
+&"text": "Long orders are in the queue and short ones keep coming.[br]The long order gets interrupted endlessly and may never finish.",
+&"type": "dialogue"
+},
+"72": {
+&"id": "72",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"function": "show_limitation",
+&"i": 3,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 19,
+&"type": &"number",
+&"value": 3
+}, {
+&"i": 20,
+&"type": &"parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "73",
+&"type": "mutation"
+},
+"73": {
+&"character": "Summary",
+&"id": "73",
+&"next_id": "74",
+&"text": "Very fast for short orders — but long ones can be completely ignored.",
+&"type": "dialogue"
+},
+"74": {
+&"id": "74",
+&"is_snippet": false,
+&"next_id": "100",
+&"next_id_after": "",
+&"type": "goto"
+},
+"75": {
+&"id": "75",
+&"next_id": "76",
+&"type": ""
+},
+"76": {
+&"id": "76",
+&"next_id": "77",
+&"type": "title"
+},
+"77": {
+&"character": "Priority?",
+&"id": "77",
+&"next_id": "78",
+&"text": "Priority Scheduling.[br]VIP orders always go first, no matter when they arrive.",
+&"type": "dialogue"
+},
+"78": {
+&"character": "Note",
+&"id": "78",
+&"next_id": "79",
+&"text": "In real CPU scheduling, Priority also processes lower priority tasks. In this game however, Priority [color=#812676]exclusively[/color] handles VIP orders — because without VIPs in the queue it has nothing to prioritise and falls back to arrival order, making it [color=#812676]literally FCFS[/color] — and no one would ever choose FCFS over Priority. Restricting it to VIPs only keeps the gameplay fast and algorithm switching meaningful.",
+&"type": "dialogue"
+},
+"79": {
+&"character": "Good When?",
+&"id": "79",
+&"next_id": "80",
+&"text": "VIP orders appear, they have less wait time windows. So serving them first prevents losing lives.",
+&"type": "dialogue"
+},
+"8": {
+&"character": "Welcome!",
+&"id": "8",
+&"next_id": "9",
+&"text": "You're the head chef![br]Orders will arrive continuosly and it's your job to serve them all.",
+&"type": "dialogue"
+},
+"80": {
+&"character": "Try it",
+&"id": "80",
+&"next_id": "81",
+&"text": "Select [color=#812676]Priority[/color] and watch VIPs jump ahead.",
+&"type": "dialogue"
+},
+"81": {
+&"id": "81",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"function": "demo",
+&"i": 3,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 8,
+&"type": &"number",
+&"value": 4
+}, {
+&"i": 9,
+&"type": &"parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "82",
+&"type": "mutation"
+},
+"82": {
+&"character": "Observation",
+&"id": "82",
+&"next_id": "83",
+&"text": "VIP orders skip the queue and get served first.",
+&"type": "dialogue"
+},
+"83": {
+&"character": "Avoid When?",
+&"id": "83",
+&"next_id": "84",
+&"text": "There're no VIP orders in queue since it only processes VIP orders.",
+&"type": "dialogue"
+},
+"84": {
+&"id": "84",
+&"is_snippet": false,
+&"next_id": "100",
+&"next_id_after": "",
+&"type": "goto"
+},
+"85": {
+&"id": "85",
+&"next_id": "86",
+&"type": ""
+},
+"86": {
+&"id": "86",
+&"next_id": "87",
+&"type": "title"
+},
+"87": {
+&"character": "RR?",
+&"id": "87",
+&"next_id": "88",
+&"text": "Round Robin.[br]Each order gets a fixed time slice to cook before switching to the next.",
+&"type": "dialogue"
+},
+"88": {
+&"character": "Good When?",
+&"id": "88",
+&"next_id": "89",
+&"text": "Multiple orders arrive together and compete for attention — RR shares time so no one gets ignored.",
+&"type": "dialogue"
+},
+"89": {
+&"character": "Example",
+&"id": "89",
+&"next_id": "90",
+&"text": "Several orders arrive at once with different prep times. RR rotates between them — all customers stay alive because everyone makes progress.",
+&"type": "dialogue"
+},
+"9": {
+&"character": "Game Play",
+&"id": "9",
+&"next_id": "10",
+&"text": "Each order has:[br]🍳 Remaining Preparation Time[br]⏱ Wait Time",
+&"type": "dialogue"
+},
+"90": {
+&"character": "Try it",
+&"id": "90",
+&"next_id": "91",
+&"text": "Select [color=#812676]RR[/color] and observe the rotation.",
+&"type": "dialogue"
+},
+"91": {
+&"id": "91",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"function": "demo",
+&"i": 3,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 8,
+&"type": &"number",
+&"value": 5
+}, {
+&"i": 9,
+&"type": &"parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "92",
+&"type": "mutation"
+},
+"92": {
+&"character": "Observation",
+&"id": "92",
+&"next_id": "93",
+&"text": "The chef switches between orders instead of finishing one completely.",
+&"type": "dialogue"
+},
+"93": {
+&"character": "⚙️ Quantum Control",
+&"id": "93",
+&"next_id": "94",
+&"text": "A smaller quantum = faster switching → safer but slower [br] A larger quantum = longer cooking → faster completion but riskier",
+&"type": "dialogue"
+},
+"94": {
+&"character": "Avoid When?",
+&"id": "94",
+&"next_id": "95",
+&"text": "All orders are long or patience is low — switching too much slows everything down.",
+&"type": "dialogue"
+},
+"95": {
+&"character": "Example",
+&"id": "95",
+&"next_id": "96",
+&"text": "Several long orders rotate with a small quantum. None finish in time and multiple customers lose patience to",
+&"type": "dialogue"
+},
+"96": {
+&"character": "Summary",
+&"id": "96",
+&"next_id": "97",
+&"text": "RR balances all orders — but choosing the right quantum is key.",
+&"type": "dialogue"
+},
+"97": {
+&"id": "97",
+&"is_snippet": false,
+&"next_id": "100",
+&"next_id_after": "",
+&"type": "goto"
+},
+"98": {
+&"id": "98",
+&"next_id": "99",
+&"type": ""
+},
+"99": {
+&"id": "99",
+&"next_id": "100",
+&"type": "title"
+}
+}
+raw_text = "~ ask
+Tutorial?: Please select yes or no
+- Yes => start
+- No
+	do _start_game()
+=> END
+
+~ start
+Welcome!: You're the head chef![br]Orders will arrive continuosly and it's your job to serve them all.
+Game Play: Each order has:[br]🍳 Remaining Preparation Time[br]⏱ Wait Time 
+Game Play: Just like in real CPU scheduling.[br]An order's wait timer [color=#812676]pauses[/color] while it's being cooked, [br][wait=1]but it keeps [color=#812676]ticking[/color] while it sits in the queue!
+Game Play: The faster you serve, the more wait time remains[br]and the [color=#812676]higher[/color] your score! [br][wait=1]Longer orders are worth [color=#812676]more points[/color], so don't let them starve!
+Game Play: If wait time runs out before it's served, you lose a life ❤️. [br][wait=1]You have [color=#812676]5 lives[/color]. Don't let them run out!
+Before We Start: Let's learn how each scheduling algorithm work.
+=> choose_algorithm
+
+~ choose_algorithm
+Choose Algorithm: Select an algorithm above to continue.
+- First Come First Serve (FCFS) => learn_fcfs
+- Shortest Remaining Job First (SRJF) => learn_srjf
+- Priority => learn_priority
+- Round Robin (RR) => learn_rr
+=> END
+
+\"\"\" (types.gd)
+enum ALGORITHM {
+	FCFS = 1,
+	SJF = 2,
+	SRJF = 3,
+	PRIORITY = 4,
+	RR = 5
+}
+\"\"\"
+
+~ learn_fcfs
+FCFS?: First Come, First Serve.[br]Orders are cooked in the exact order they arrive.[br]No switching.
+Good When?: Orders arrive [color=#812676]one by one[/color] and take [color=#812676]similar time[/color].[br]Nothing gets stuck waiting too long.
+Example: 3 orders arrive one after another, all around 4–6 seconds.[br]FCFS handles this smoothly.[br]All customers get served!
+Try it: Select [color=#812676]FCFS[/color] and watch the queue.
+do demo(1)
+Observation: Each order fully finishes before the next one starts.
+Avoid When?: A long order arrives first with short ones behind it.[br]The short ones lose patience while waiting.
+Example: Salmon (14s) arrives first, then Tamago (5s) and Cucumber (4s).[br]The short orders expire before they even start.
+do show_limitation(1)
+Summary: Simple and reliable, but dangerous if long orders block the queue.
+=> learn_another_algorithm_or_start_game
+
+#~ learn_sjf
+#SJF?: Shortest Job First.[br]Always cooks the shortest order next.
+#Good When?: Many orders arrive together with different prep times — clearing short ones quickly keeps customers happy.
+#[color=#812676]Scenario:[/color] Ikura (5s), Tamago (3s), Cucumber (2s) arrive together. SJF serves Cucumber → Tamago → Ikura — fast and efficient.
+#Try it: Select [color=#812676]SJF[/color] and watch short orders jump ahead.
+#do demo(2)
+#Observation: Short orders are prioritised and finished quickly.
+#Avoid When?: A long order is waiting while short ones keep arriving — the long one never gets cooked.
+#
+#[color=#812676]Scenario:[/color] Tuna (15s) arrives, then small orders keep coming. Tuna sits there until its patience runs out.
+#
+#do show_limitation(2)
+#
+#Summary: Great for clearing small orders fast — but long orders can get ignored.
+#=> learn_another_algorithm_or_start_game
+
+~ learn_srjf
+SRJF?: Shortest Remaining Job First.[br]Similar to Shortest Job First (SJF).[br]Always cooks the shortest order next, [color=#812676]but[/color] can switch mid-cooking if a shorter order appears.
+Note: SRJF is a [color=#812676]preemptive[/color] version of SJF. Since orders arrive continuously, SJF would just let shorter arrivals sit in the queue while a longer order finishes. So rather than offer both, we only include SRJF to keep the algorithm selector meaningful.
+Good When?: Orders arrive [color=#812676]together / continuously[/color] with mixed prep times.[br]Switching to shorter ones keeps things moving fast.
+Example: Salmon (14s) is cooking, then Tamago (5s) and Cucumber (4s). SRJF pauses Salmon instantly and finishes shorter ones first.
+Try it: Select [color=#812676]SRJF[/color] and watch orders get interrupted.
+do demo(3)
+Observation: Notice how a newly arrived short order immediately interrupts the current one.[br]The chef always works on whatever finishes [color=#812676]fastest[/color].
+Avoid When?: Long orders are in the queue and short ones keep coming.[br]The long order gets interrupted endlessly and may never finish.
+do show_limitation(3)
+Summary: Very fast for short orders — but long ones can be completely ignored.
+=> learn_another_algorithm_or_start_game
+
+~ learn_priority
+Priority?: Priority Scheduling.[br]VIP orders always go first, no matter when they arrive.
+Note: In real CPU scheduling, Priority also processes lower priority tasks. In this game however, Priority [color=#812676]exclusively[/color] handles VIP orders — because without VIPs in the queue it has nothing to prioritise and falls back to arrival order, making it [color=#812676]literally FCFS[/color] — and no one would ever choose FCFS over Priority. Restricting it to VIPs only keeps the gameplay fast and algorithm switching meaningful.
+Good When?: VIP orders appear, they have less wait time windows. So serving them first prevents losing lives.
+Try it: Select [color=#812676]Priority[/color] and watch VIPs jump ahead.
+do demo(4)
+Observation: VIP orders skip the queue and get served first.
+Avoid When?: There're no VIP orders in queue since it only processes VIP orders.
+=> learn_another_algorithm_or_start_game
+
+~ learn_rr
+RR?: Round Robin.[br]Each order gets a fixed time slice to cook before switching to the next.
+Good When?: Multiple orders arrive together and compete for attention — RR shares time so no one gets ignored.
+Example: Several orders arrive at once with different prep times. RR rotates between them — all customers stay alive because everyone makes progress.
+Try it: Select [color=#812676]RR[/color] and observe the rotation.
+do demo(5)
+Observation: The chef switches between orders instead of finishing one completely.
+⚙️ Quantum Control: A smaller quantum = faster switching → safer but slower [br] A larger quantum = longer cooking → faster completion but riskier  
+Avoid When?: All orders are long or patience is low — switching too much slows everything down.
+Example: Several long orders rotate with a small quantum. None finish in time and multiple customers lose patience to
+Summary: RR balances all orders — but choosing the right quantum is key.
+=> learn_another_algorithm_or_start_game
+
+~ learn_another_algorithm_or_start_game
+What's Next?: [[Congratulations!|Great job!|Nice!]], You just saw how the algorithm handles orders.
+Choose: Want to learn another algorithm?[br][color=#812676]or[/color][br]Are you ready to jump in?
+- Learn Another Algorithm
+	=> choose_algorithm
+- I'm ready!
+	What's Next?: [[Congratulations!|Great job!|Nice!]], You’ve seen how each scheduling algorithm works .
+	Tips: Watch the queue closely — switch algorithms when the situation changes.[wait=1] Short orders piling up? Use SJF. VIPs arriving? Switch to Priority. Mixed chaos? Round Robin keeps everything alive. Good Luck!
+	do _start_game()
+=> END
+
+"
+metadata/dialogue_manager_version = "3.10.4"

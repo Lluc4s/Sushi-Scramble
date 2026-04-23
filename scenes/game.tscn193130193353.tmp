@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://dimnrcu7x4soh"]
+
+[ext_resource type="Script" uid="uid://d1vdcugwx3iem" path="res://scripts/game.gd" id="1_gee14"]
+[ext_resource type="Texture2D" uid="uid://dhuey6aikvk2r" path="res://assets/background/sushi_background.png" id="2_gee14"]
+[ext_resource type="PackedScene" uid="uid://yyr8xrhbrmgd" path="res://scenes/chef.tscn" id="3_vtaks"]
+[ext_resource type="Script" uid="uid://cp44hbiystqgn" path="res://scripts/arrival_orders.gd" id="4_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://b7nrs11sbtlsn" path="res://scenes/order_bubble.tscn" id="5_dinhu"]
+[ext_resource type="PackedScene" uid="uid://d0mjtqaq7rjmg" path="res://scenes/algorithm_selector.tscn" id="6_kvuet"]
+[ext_resource type="PackedScene" uid="uid://coowl0xrs44ka" path="res://scenes/ready_queue.tscn" id="7_trtic"]
+[ext_resource type="PackedScene" uid="uid://cwsu87kmy31xq" path="res://scenes/queue_item.tscn" id="8_ir15t"]
+[ext_resource type="PackedScene" uid="uid://bo8e22qthofbs" path="res://scenes/overlay_layer.tscn" id="9_0tnpc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gee14"]
+bg_color = Color(0.5882353, 0, 0.6745098, 1)
+
+[node name="Game" type="Node2D" unique_id=1731279687]
+script = ExtResource("1_gee14")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1125936120]
+layer = -1
+
+[node name="BackgroundImage" type="TextureRect" parent="BackgroundLayer" unique_id=66353337]
+custom_minimum_size = Vector2(1280, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -655.0
+offset_right = 640.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(800, 500)
+size_flags_horizontal = 3
+texture = ExtResource("2_gee14")
+expand_mode = 1
+
+[node name="Chef" parent="." unique_id=298320138 instance=ExtResource("3_vtaks")]
+position = Vector2(401, 551.00006)
+scale = Vector2(0.665, 0.665)
+
+[node name="ArrivalOrders" type="HBoxContainer" parent="." unique_id=43224954]
+offset_left = 62.0
+offset_top = 65.0
+offset_right = 1171.0
+offset_bottom = 155.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+script = ExtResource("4_kvpfn")
+order_bubble_scene = ExtResource("5_dinhu")
+
+[node name="AlgorithmSelector" parent="." unique_id=132285880 instance=ExtResource("6_kvuet")]
+offset_left = 1034.0
+offset_top = 513.0
+offset_right = 1261.0
+offset_bottom = 696.0
+
+[node name="ReadyQueue" parent="." unique_id=1624185121 instance=ExtResource("7_trtic")]
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 10.0
+offset_top = 641.0
+offset_right = 810.0
+offset_bottom = 711.0
+grow_horizontal = 1
+grow_vertical = 1
+_queue_item_scene = ExtResource("8_ir15t")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1862957364]
+
+[node name="HUD" type="Panel" parent="." unique_id=1293902705]
+offset_right = 1280.0
+offset_bottom = 65.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=713171294]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 8.0
+offset_right = 85.0
+offset_bottom = 31.0
+text = "Score: "
+
+[node name="LivesLabel" type="Label" parent="HUD" unique_id=130845341]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 7.0
+offset_right = 268.0
+offset_bottom = 30.0
+text = "Lives: "
+
+[node name="ComboLabel" type="Label" parent="HUD" unique_id=1227665188]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 34.0
+offset_right = 93.0
+offset_bottom = 57.0
+text = "Combo:"
+
+[node name="ServedLabel" type="Label" parent="HUD" unique_id=1664216506]
+layout_mode = 0
+offset_left = 512.0
+offset_top = 7.0
+offset_right = 572.0
+offset_bottom = 30.0
+text = "Served:"
+
+[node name="TimeoutLabel" type="Label" parent="HUD" unique_id=1428943627]
+layout_mode = 0
+offset_left = 511.0
+offset_top = 33.0
+offset_right = 592.0
+offset_bottom = 56.0
+text = "Timeouts: "
+
+[node name="AvgWaitLabel" type="Label" parent="HUD" unique_id=1362438053]
+layout_mode = 0
+offset_left = 878.0
+offset_top = 8.0
+offset_right = 959.0
+offset_bottom = 31.0
+text = "Avg Wait:"
+
+[node name="TimeoutRateLabel" type="Label" parent="HUD" unique_id=1916776594]
+layout_mode = 0
+offset_left = 877.0
+offset_top = 32.0
+offset_right = 990.0
+offset_bottom = 55.0
+text = "Timeout Rate: "
+
+[node name="OverlayLayer" parent="." unique_id=2031828479 instance=ExtResource("9_0tnpc")]
+
+[connection signal="prep_completed" from="Chef" to="." method="_on_chef_prep_completed"]
+[connection signal="quantum_time_reached" from="Chef" to="." method="_on_chef_quantum_time_reached"]
+[connection signal="start_prep" from="Chef" to="." method="_on_chef_start_prep"]
+[connection signal="stop_prep" from="Chef" to="." method="_on_chef_stop_prep"]
+[connection signal="order_timeout" from="ArrivalOrders" to="." method="_on_arrival_orders_order_timeout"]
+[connection signal="algorithm_changed" from="AlgorithmSelector" to="." method="_on_algorithm_selector_algorithm_changed"]
+[connection signal="round_robin_quantum_changed" from="AlgorithmSelector" to="." method="_on_algorithm_selector_round_robin_quantum_changed"]

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dimnrcu7x4soh"]
+
+[ext_resource type="Script" uid="uid://d1vdcugwx3iem" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Script" uid="uid://c2ueecweqogsn" path="res://scripts/game.gd" id="2_tefeu"]
+[ext_resource type="PackedScene" uid="uid://b7nrs11sbtlsn" path="res://scenes/order_bubble.tscn" id="3_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://bcknfhpomlavm" path="res://assets/sushi_background.png" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://yyr8xrhbrmgd" path="res://scenes/chef.tscn" id="4_tefeu"]
+[ext_resource type="PackedScene" uid="uid://d0mjtqaq7rjmg" path="res://scenes/algorithm_selector.tscn" id="5_o6xl0"]
+[ext_resource type="Script" uid="uid://cp44hbiystqgn" path="res://scripts/arrival_orders.gd" id="6_tipki"]
+[ext_resource type="PackedScene" uid="uid://coowl0xrs44ka" path="res://scenes/ready_queue.tscn" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://cwsu87kmy31xq" path="res://scenes/queue_item.tscn" id="9_85g3d"]
+
+[node name="Main" type="Node2D" unique_id=1731279687]
+script = ExtResource("1_sugp2")
+
+[node name="Game" type="Node2D" parent="." unique_id=736762371]
+script = ExtResource("2_tefeu")
+
+[node name="Background" type="CanvasLayer" parent="Game" unique_id=1125936120]
+layer = -1
+
+[node name="BackgroundImage" type="TextureRect" parent="Game/Background" unique_id=66353337]
+custom_minimum_size = Vector2(1280, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -655.0
+offset_right = 640.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(800, 500)
+size_flags_horizontal = 3
+texture = ExtResource("3_tbgi4")
+expand_mode = 1
+
+[node name="Chef" parent="Game" unique_id=298320138 instance=ExtResource("4_tefeu")]
+position = Vector2(401, 551.00006)
+scale = Vector2(0.665, 0.665)
+
+[node name="ArrivalOrders" type="HBoxContainer" parent="Game" unique_id=43224954]
+offset_left = 62.0
+offset_top = 65.0
+offset_right = 1171.0
+offset_bottom = 155.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+script = ExtResource("6_tipki")
+order_bubble_scene = ExtResource("3_o6xl0")
+
+[node name="AlgorithmSelector" parent="Game" unique_id=132285880 instance=ExtResource("5_o6xl0")]
+offset_left = 1034.0
+offset_top = 656.0
+offset_right = 1261.0
+offset_bottom = 696.0
+
+[node name="ReadyQueue" parent="Game" unique_id=1624185121 instance=ExtResource("7_o6xl0")]
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 10.0
+offset_top = 641.0
+offset_right = 810.0
+offset_bottom = 711.0
+grow_horizontal = 1
+grow_vertical = 1
+queue_item_scene = ExtResource("9_85g3d")
+
+[node name="SpawnTimer" type="Timer" parent="Game" unique_id=1862957364]
+
+[connection signal="prep_completed" from="Game/Chef" to="Game" method="_on_chef_prep_completed"]
+[connection signal="order_timeout" from="Game/ArrivalOrders" to="Game" method="_on_arrival_orders_order_timeout"]
+[connection signal="algorithm_change" from="Game/AlgorithmSelector" to="Game" method="_on_algorithm_selector_algorithm_change"]

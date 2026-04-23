@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cwsu87kmy31xq"]
+
+[ext_resource type="Script" uid="uid://bus6q167gaeww" path="res://scripts/queue_item.gd" id="1_tqiy0"]
+[ext_resource type="Texture2D" uid="uid://bciebdb53fjqo" path="res://assets/icons/salmon_sushi_icon.png" id="1_u6ly5"]
+
+[node name="QueueItem" type="Control" unique_id=2070278065]
+custom_minimum_size = Vector2(80, 50)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -33.5
+offset_right = 40.0
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_tqiy0")
+
+[node name="VisualOffset" type="VBoxContainer" parent="." unique_id=151461730]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="SushiIcon" type="TextureRect" parent="VisualOffset" unique_id=2045388359]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_u6ly5")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="PrepProgressBar" type="ProgressBar" parent="VisualOffset" unique_id=1262701862]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8

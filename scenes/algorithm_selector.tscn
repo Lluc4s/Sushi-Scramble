@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://d0mjtqaq7rjmg"]
+
+[ext_resource type="Theme" uid="uid://4f06xkrqnanx" path="res://themes/button_theme.tres" id="1_ebr1f"]
+[ext_resource type="Script" uid="uid://d3buqdslnu1sd" path="res://scripts/algorithm_selector.gd" id="1_tlw86"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tlw86"]
+bg_color = Color(0.5058824, 0.14901961, 0.4627451, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="AlgorithmSelector" type="OptionButton" unique_id=210331783]
+process_mode = 3
+custom_minimum_size = Vector2(0, 65)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("1_ebr1f")
+alignment = 1
+selected = 0
+allow_reselect = true
+item_count = 6
+popup/item_0/text = "None"
+popup/item_0/id = 0
+popup/item_1/id = 0
+popup/item_1/separator = true
+popup/item_2/text = "FCFS"
+popup/item_2/id = 1
+popup/item_3/text = "SRJF"
+popup/item_3/id = 3
+popup/item_4/text = "Priority"
+popup/item_4/id = 4
+popup/item_5/text = "Round Robin"
+popup/item_5/id = 5
+script = ExtResource("1_tlw86")
+
+[node name="RoundRobinPanel" type="PanelContainer" parent="." unique_id=555740401]
+custom_minimum_size = Vector2(0, 50)
+layout_direction = 4
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -1.6829268
+anchor_right = 1.0
+anchor_bottom = -0.4390244
+offset_bottom = -15.853659
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tlw86")
+metadata/_edit_group_ = true
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="RoundRobinPanel" unique_id=1554800361]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RoundRobinPanel/MarginContainer" unique_id=344600561]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="RoundRobinPanel/MarginContainer/HBoxContainer" unique_id=81504319]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Quantum (s):"
+
+[node name="SpinBox" type="SpinBox" parent="RoundRobinPanel/MarginContainer/HBoxContainer" unique_id=1409919534]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 10.0
+
+[connection signal="item_selected" from="." to="." method="_on_item_selected"]
+[connection signal="value_changed" from="RoundRobinPanel/MarginContainer/HBoxContainer/SpinBox" to="." method="_on_spin_box_value_changed"]

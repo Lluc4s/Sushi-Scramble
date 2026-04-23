@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://b33kuej3jfkal"]
+
+[ext_resource type="Script" uid="uid://fojlo37ntwdr" path="res://dialogues/dialogue_balloon/balloon.gd" id="1_36de5"]
+[ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_a8ve6"]
+[ext_resource type="Texture2D" uid="uid://c62xpq7it2rw" path="res://assets/boxes/purple_quotation_box.png" id="2_x574c"]
+[ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="3_72ixx"]
+[ext_resource type="PackedScene" uid="uid://djivn7blxbv2h" path="res://scenes/install_click_sfx.tscn" id="4_q1pfc"]
+[ext_resource type="FontFile" uid="uid://by6duaqr68rjq" path="res://assets/fonts/MadimiOne-Regular.ttf" id="4_x574c"]
+[ext_resource type="Theme" uid="uid://4f06xkrqnanx" path="res://themes/button_theme.tres" id="6_t6xk7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qhp1k"]
+texture = ExtResource("2_x574c")
+
+[sub_resource type="Animation" id="Animation_nlsx6"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Progress:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_qkmqt"]
+resource_name = "progress"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Progress:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.455, 0, 0.25, 0, 0, -0.25, 0, 0.2, -0.0157438, -4, -0.2, 0.0112069, 0.25, 0, -4, -0.25, 0, 0.25, 0, 0, -0.2, 0.00299701, 0.25, 0),
+"times": PackedFloat32Array(0, 0.1, 0.5, 0.6, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1337t"]
+_data = {
+&"RESET": SubResource("Animation_nlsx6"),
+&"progress": SubResource("Animation_qkmqt")
+}
+
+[node name="ExampleBalloon" type="CanvasLayer" unique_id=1434168376]
+layer = 100
+script = ExtResource("1_36de5")
+
+[node name="Balloon" type="Control" parent="." unique_id=359403728]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_t6xk7")
+
+[node name="MarginContainer" type="MarginContainer" parent="Balloon" unique_id=1011109179]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -309.0
+offset_top = -243.0
+offset_right = 309.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="Balloon/MarginContainer" unique_id=810051587]
+clip_children = 2
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_qhp1k")
+
+[node name="MarginContainer" type="MarginContainer" parent="Balloon/MarginContainer/PanelContainer" unique_id=1030936092]
+layout_mode = 2
+
+[node name="Container" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer" unique_id=1822739547]
+layout_mode = 2
+
+[node name="Container" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/Container" unique_id=426146017]
+layout_mode = 1
+anchor_left = 0.021299254
+anchor_top = 0.11659196
+anchor_right = 0.9744409
+anchor_bottom = 0.9094077
+size_flags_horizontal = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/Container/Container" unique_id=507199029]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -217.99998
+offset_top = -3.0
+offset_right = 218.0
+offset_bottom = 67.0
+grow_horizontal = 2
+mouse_filter = 1
+theme_override_colors/font_outline_color = Color(0.5058824, 0.14901961, 0.4627451, 1)
+theme_override_constants/outline_size = 36
+theme_override_fonts/normal_font = ExtResource("4_x574c")
+theme_override_font_sizes/normal_font_size = 35
+bbcode_enabled = true
+text = "Character"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogueLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/Container/Container" unique_id=1225160028 instance=ExtResource("2_a8ve6")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.028583825
+anchor_top = 0.36765143
+anchor_right = 0.96569943
+anchor_bottom = 0.8429542
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("4_x574c")
+theme_override_font_sizes/normal_font_size = 18
+text = "Dialogue..."
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/Container" unique_id=1162966119]
+custom_minimum_size = Vector2(20, 10)
+anchors_preset = 0
+offset_left = 628.0
+offset_top = 40.0
+offset_right = 648.0
+offset_bottom = 50.0
+size_flags_vertical = 8
+
+[node name="Progress" type="Polygon2D" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/Container/Control" unique_id=821575988]
+unique_name_in_owner = true
+position = Vector2(-81.99997, 0)
+scale = Vector2(1.5, 1.5)
+polygon = PackedVector2Array(0, 0, 10, 17.333344, 20, 0, 10.12146, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/Container/Control" unique_id=452325722]
+libraries/ = SubResource("AnimationLibrary_1337t")
+autoplay = &"progress"
+
+[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon" unique_id=966297223 node_paths=PackedStringArray("response_template")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.309375
+anchor_top = 0.56527746
+anchor_right = 0.6953125
+anchor_bottom = 0.6416665
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+theme_override_constants/separation = 7
+alignment = 1
+script = ExtResource("3_72ixx")
+response_template = NodePath("ResponseExample")
+metadata/_edit_use_anchors_ = true
+
+[node name="ResponseExample" type="Button" parent="Balloon/ResponsesMenu" unique_id=914537232]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("6_t6xk7")
+text = "Response example"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1116280512]
+unique_name_in_owner = true
+
+[node name="InstallClickSFX" parent="." unique_id=1073429855 instance=ExtResource("4_q1pfc")]
+
+[connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
+[connection signal="response_selected" from="Balloon/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

@@ -1,0 +1,9 @@
+res://scenes/chef.tscn
+res://themes/button_theme.tres
+res://shaders/blur.gdshader
+res://scripts/chef.gd
+res://scenes/game.tscn
+res://scenes/queue_item.tscn
+res://scripts/queue_item.gd
+res://scripts/ready_queue.gd
+res://scripts/scheduling_manager.gd

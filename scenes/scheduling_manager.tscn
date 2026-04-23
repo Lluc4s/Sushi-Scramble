@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://diyr6mkvt2rew"]
+
+[ext_resource type="Script" uid="uid://b2vvfpd74ekuv" path="res://scripts/scheduling_manager.gd" id="1_iu001"]
+[ext_resource type="Script" uid="uid://cp44hbiystqgn" path="res://scripts/arrival_orders.gd" id="2_qv0k5"]
+[ext_resource type="PackedScene" uid="uid://b7nrs11sbtlsn" path="res://scenes/order_bubble.tscn" id="3_10bme"]
+[ext_resource type="PackedScene" uid="uid://yyr8xrhbrmgd" path="res://scenes/chef.tscn" id="4_dxf6h"]
+[ext_resource type="PackedScene" uid="uid://coowl0xrs44ka" path="res://scenes/ready_queue.tscn" id="5_mk611"]
+[ext_resource type="PackedScene" uid="uid://cwsu87kmy31xq" path="res://scenes/queue_item.tscn" id="6_hxqx4"]
+
+[node name="SchedulingManager" type="Control" unique_id=712345737]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iu001")
+
+[node name="ArrivalOrders" type="HBoxContainer" parent="." unique_id=2034704149]
+layout_mode = 0
+anchor_left = 0.0484375
+anchor_top = 0.090277776
+anchor_right = 0.91484374
+anchor_bottom = 0.21527778
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 28
+script = ExtResource("2_qv0k5")
+order_bubble_scene = ExtResource("3_10bme")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chef" parent="." unique_id=1660080676 instance=ExtResource("4_dxf6h")]
+layout_mode = 1
+
+[node name="ReadyQueue" parent="." unique_id=1383642086 instance=ExtResource("5_mk611")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0203125
+anchor_top = 0.86527777
+anchor_right = 0.6453125
+anchor_bottom = 0.9625
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+_queue_item_scene = ExtResource("6_hxqx4")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="order_timeout" from="ArrivalOrders" to="." method="_on_arrival_orders_order_timeout"]
+[connection signal="prep_completed" from="Chef" to="." method="_on_chef_prep_completed"]
+[connection signal="quantum_time_reached" from="Chef" to="." method="_on_chef_quantum_time_reached"]

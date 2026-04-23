@@ -1,0 +1,110 @@
+~ ask
+Tutorial?: Please select yes or no
+- Yes => start
+- No
+	do _start_game()
+=> END
+
+~ start
+Welcome!: You're the head chef![br]Orders will arrive continuosly and it's your job to serve them all.
+Game Play: Each order has:[br]🍳 Remaining Preparation Time[br]⏱ Wait Time 
+Game Play: Just like in real CPU scheduling.[br]An order's wait timer [color=#812676]pauses[/color] while it's being cooked, [br][wait=1]but it keeps [color=#812676]ticking[/color] while it sits in the queue!
+Game Play: The faster you serve, the more wait time remains[br]and the [color=#812676]higher[/color] your score! [br][wait=1]Longer orders are worth [color=#812676]more points[/color], so don't let them starve!
+Game Play: If wait time runs out before it's served, you lose a life ❤️. [br][wait=1]You have [color=#812676]5 lives[/color]. Don't let them run out!
+Before We Start: Let's learn how each scheduling algorithm work.
+=> choose_algorithm
+
+~ choose_algorithm
+Choose Algorithm: Select an algorithm above to continue.
+- First Come First Serve (FCFS) => learn_fcfs
+- Shortest Remaining Job First (SRJF) => learn_srjf
+- Priority => learn_priority
+- Round Robin (RR) => learn_rr
+=> END
+
+""" (types.gd)
+enum ALGORITHM {
+	FCFS = 1,
+	SJF = 2,
+	SRJF = 3,
+	PRIORITY = 4,
+	RR = 5
+}
+"""
+
+~ learn_fcfs
+FCFS?: First Come, First Serve.[br]Orders are cooked in the exact order they arrive.[br]No switching.
+Good When?: Orders arrive [color=#812676]one by one[/color] and take [color=#812676]similar time[/color].[br]Nothing gets stuck waiting too long.
+Example: 3 orders arrive one after another, all around 4–6 seconds.[br]FCFS handles this smoothly.[br]All customers get served!
+Try it: Select [color=#812676]FCFS[/color] and watch the queue.
+do demo(1)
+Observation: Each order fully finishes before the next one starts.
+Avoid When?: A long order arrives first with short ones behind it.[br]The short ones lose patience while waiting.
+Example: Salmon (14s) arrives first, then Tamago (5s) and Cucumber (4s).[br]The short orders expire before they even start.
+do show_limitation(1)
+Summary: Simple and reliable, but dangerous if long orders block the queue.
+=> learn_another_algorithm_or_start_game
+
+#~ learn_sjf
+#SJF?: Shortest Job First.[br]Always cooks the shortest order next.
+#Good When?: Many orders arrive together with different prep times — clearing short ones quickly keeps customers happy.
+#[color=#812676]Scenario:[/color] Ikura (5s), Tamago (3s), Cucumber (2s) arrive together. SJF serves Cucumber → Tamago → Ikura — fast and efficient.
+#Try it: Select [color=#812676]SJF[/color] and watch short orders jump ahead.
+#do demo(2)
+#Observation: Short orders are prioritised and finished quickly.
+#Avoid When?: A long order is waiting while short ones keep arriving — the long one never gets cooked.
+#
+#[color=#812676]Scenario:[/color] Tuna (15s) arrives, then small orders keep coming. Tuna sits there until its patience runs out.
+#
+#do show_limitation(2)
+#
+#Summary: Great for clearing small orders fast — but long orders can get ignored.
+#=> learn_another_algorithm_or_start_game
+
+~ learn_srjf
+SRJF?: Shortest Remaining Job First.[br]Similar to Shortest Job First (SJF).[br]Always cooks the shortest order next, [color=#812676]but[/color] can switch mid-cooking if a shorter order appears.
+Note: SRJF is a [color=#812676]preemptive[/color] version of SJF. Since orders arrive continuously, SJF would just let shorter arrivals sit in the queue while a longer order finishes. So rather than offer both, we only include SRJF to keep the algorithm selector meaningful.
+Good When?: Orders arrive [color=#812676]together / continuously[/color] with mixed prep times.[br]Switching to shorter ones keeps things moving fast.
+Example: Salmon (14s) is cooking, then Tamago (5s) and Cucumber (4s). SRJF pauses Salmon instantly and finishes shorter ones first.
+Try it: Select [color=#812676]SRJF[/color] and watch orders get interrupted.
+do demo(3)
+Observation: Notice how a newly arrived short order immediately interrupts the current one.[br]The chef always works on whatever finishes [color=#812676]fastest[/color].
+Avoid When?: Long orders are in the queue and short ones keep coming.[br]The long order gets interrupted endlessly and may never finish.
+do show_limitation(3)
+Summary: Very fast for short orders — but long ones can be completely ignored.
+=> learn_another_algorithm_or_start_game
+
+~ learn_priority
+Priority?: Priority Scheduling.[br]VIP orders always go first, no matter when they arrive.
+Note: In real CPU scheduling, Priority also processes lower priority tasks. In this game however, Priority [color=#812676]exclusively[/color] handles VIP orders — because without VIPs in the queue it has nothing to prioritise and falls back to arrival order, making it [color=#812676]literally FCFS[/color] — and no one would ever choose FCFS over Priority. Restricting it to VIPs only keeps the gameplay fast and algorithm switching meaningful.
+Good When?: VIP orders appear, they have less wait time windows. So serving them first prevents losing lives.
+Try it: Select [color=#812676]Priority[/color] and watch VIPs jump ahead.
+do demo(4)
+Observation: VIP orders skip the queue and get served first.
+Avoid When?: There're no VIP orders in queue since it only processes VIP orders.
+=> learn_another_algorithm_or_start_game
+
+~ learn_rr
+RR?: Round Robin.[br]Each order gets a fixed time slice to cook before switching to the next.
+Good When?: Multiple orders arrive together and compete for attention — RR shares time so no one gets ignored.
+Example: Several orders arrive at once with different prep times. RR rotates between them — all customers stay alive because everyone makes progress.
+Try it: Select [color=#812676]RR[/color] and observe the rotation.
+do demo(5)
+Observation: The chef switches between orders instead of finishing one completely.
+⚙️ Quantum Control: A smaller quantum = faster switching → safer but slower [br] A larger quantum = longer cooking → faster completion but riskier  
+Avoid When?: All orders are long or patience is low — switching too much slows everything down.
+Example: Several long orders rotate with a small quantum. None finish in time and multiple customers lose patience to
+Summary: RR balances all orders — but choosing the right quantum is key.
+=> learn_another_algorithm_or_start_game
+
+~ learn_another_algorithm_or_start_game
+What's Next?: [[Congratulations!|Great job!|Nice!]], You just saw how the algorithm handles orders.
+Choose: Want to learn another algorithm?[br][color=#812676]or[/color][br]Are you ready to jump in?
+- Learn Another Algorithm
+	=> choose_algorithm
+- I'm ready!
+	What's Next?: [[Congratulations!|Great job!|Nice!]], You’ve seen how each scheduling algorithm works .
+	Tips: Watch the queue closely — switch algorithms when the situation changes.[wait=1] Short orders piling up? Use SJF. VIPs arriving? Switch to Priority. Mixed chaos? Round Robin keeps everything alive. Good Luck!
+	do _start_game()
+=> END
+

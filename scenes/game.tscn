@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dimnrcu7x4soh"]
+
+[ext_resource type="Script" uid="uid://d1vdcugwx3iem" path="res://scripts/game.gd" id="1_gee14"]
+[ext_resource type="Texture2D" uid="uid://dhuey6aikvk2r" path="res://assets/background/sushi_background.png" id="2_gee14"]
+[ext_resource type="PackedScene" uid="uid://diyr6mkvt2rew" path="res://scenes/scheduling_manager.tscn" id="3_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://dtedskagvlpkj" path="res://scenes/hud.tscn" id="4_gee14"]
+[ext_resource type="PackedScene" uid="uid://04ond80bvx2a" path="res://scenes/menu.tscn" id="5_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://d0mjtqaq7rjmg" path="res://scenes/algorithm_selector.tscn" id="6_kvuet"]
+[ext_resource type="PackedScene" uid="uid://pagfjchu2dgh" path="res://scenes/animation.tscn" id="9_dinhu"]
+[ext_resource type="PackedScene" uid="uid://djivn7blxbv2h" path="res://scenes/install_click_sfx.tscn" id="9_kvuet"]
+[ext_resource type="AudioStream" uid="uid://blojf4s5snkfn" path="res://assets/audio/sfx/negative_beeps.mp3" id="10_kvpfn"]
+[ext_resource type="AudioStream" uid="uid://c0eao3d13kgxl" path="res://assets/audio/music/kaazoom-koto-dance-full-version-upbeat-japanese-music-369875.mp3" id="10_vtaks"]
+
+[node name="Game" type="Control" unique_id=341102953]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gee14")
+
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=66353337]
+custom_minimum_size = Vector2(1280, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.090277776
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(800, 500)
+size_flags_horizontal = 3
+texture = ExtResource("2_gee14")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SchedulingManager" parent="." unique_id=712345737 instance=ExtResource("3_u5sy4")]
+layout_mode = 1
+
+[node name="AlgorithmSelector" parent="." unique_id=210331783 instance=ExtResource("6_kvuet")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.66484374
+anchor_top = 0.8041667
+anchor_right = 0.9867188
+anchor_bottom = 0.9652778
+offset_top = 45.0
+grow_horizontal = 1
+grow_vertical = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="HUD" parent="." unique_id=1043910246 instance=ExtResource("4_gee14")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.090277776
+offset_left = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Menu" parent="." unique_id=2115404276 instance=ExtResource("5_0tnpc")]
+layer = 2
+visible = false
+
+[node name="Animation" parent="." unique_id=1958541760 instance=ExtResource("9_dinhu")]
+
+[node name="InstallClickSFX" parent="." unique_id=1073429855 instance=ExtResource("9_kvuet")]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1889884467]
+stream = ExtResource("10_vtaks")
+volume_db = -10.0
+bus = &"Music"
+
+[node name="GameOverSFX" type="AudioStreamPlayer" parent="." unique_id=1411670052]
+stream = ExtResource("10_kvpfn")
+bus = &"SFX"
+
+[connection signal="order_finished" from="SchedulingManager" to="." method="_on_scheduling_manager_order_finished"]
+[connection signal="algorithm_changed" from="AlgorithmSelector" to="." method="_on_algorithm_selector_algorithm_changed"]
+[connection signal="round_robin_quantum_changed" from="AlgorithmSelector" to="." method="_on_algorithm_selector_round_robin_quantum_changed"]
+[connection signal="game_over" from="HUD" to="." method="_on_hud_game_over"]
+[connection signal="pause_button_pressed" from="HUD" to="." method="_on_hud_pause_button_pressed"]
+[connection signal="close_button_presssed" from="Menu" to="." method="_on_menu_close_button_presssed"]
+[connection signal="quit_button_presssed" from="Menu" to="." method="_on_menu_quit_button_presssed"]
+[connection signal="restart_button_presssed" from="Menu" to="." method="_on_menu_restart_button_presssed"]

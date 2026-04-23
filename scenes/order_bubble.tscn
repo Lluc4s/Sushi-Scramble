@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://b7nrs11sbtlsn"]
+
+[ext_resource type="Script" uid="uid://b0j452723kv1e" path="res://scripts/order_bubble.gd" id="1_o4cvw"]
+[ext_resource type="Texture2D" uid="uid://bnqp22av4kyf1" path="res://assets/progress_bar/under_timer_bar.png" id="2_ij660"]
+[ext_resource type="Texture2D" uid="uid://bciebdb53fjqo" path="res://assets/icons/salmon_sushi_icon.png" id="2_ijd0h"]
+[ext_resource type="PackedScene" uid="uid://d2ecdce6dq78y" path="res://scenes/complete_particles.tscn" id="2_jbfta"]
+[ext_resource type="Texture2D" uid="uid://xp2hn1n8puia" path="res://assets/boxes/speech_bubble_doodle_box.png" id="3_4q7t4"]
+[ext_resource type="Texture2D" uid="uid://voln2kvdmfdh" path="res://assets/progress_bar/over_timer_bar.png" id="3_o4cvw"]
+[ext_resource type="Texture2D" uid="uid://xl71llol4qsp" path="res://assets/progress_bar/progress_timer_bar.png" id="4_gebbi"]
+[ext_resource type="FontFile" uid="uid://2ou0osl6s2dp" path="res://assets/fonts/Ubuntu-Title.ttf" id="5_lijte"]
+[ext_resource type="Texture2D" uid="uid://clvd038mscq6l" path="res://assets/icons/vip_icon.png" id="7_gebbi"]
+[ext_resource type="Texture2D" uid="uid://bk3ndw5lj118g" path="res://assets/sprite_frames/angry_sprite_frame.png" id="9_o3fe5"]
+[ext_resource type="AudioStream" uid="uid://igceeqwhxvo0" path="res://assets/audio/sfx/complete.mp3" id="9_rb1cb"]
+[ext_resource type="Texture2D" uid="uid://dfmmkafv6vxpu" path="res://assets/sprite_frames/smile_sprite_frame.png" id="10_4q7t4"]
+[ext_resource type="AudioStream" uid="uid://mh7gqy3qj0in" path="res://assets/audio/sfx/angry_hmm.mp3" id="12_4q7t4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lijte"]
+atlas = ExtResource("9_o3fe5")
+region = Rect2(16, 3, 421, 505)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obvgh"]
+atlas = ExtResource("9_o3fe5")
+region = Rect2(437, 3, 421, 505)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1g7k"]
+atlas = ExtResource("9_o3fe5")
+region = Rect2(858, 3, 421, 505)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7a5f"]
+atlas = ExtResource("10_4q7t4")
+region = Rect2(16, 10, 415, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfcpn"]
+atlas = ExtResource("10_4q7t4")
+region = Rect2(432, 21, 415, 444)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3mcrh"]
+atlas = ExtResource("10_4q7t4")
+region = Rect2(846, 10, 415, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tibcl"]
+atlas = ExtResource("10_4q7t4")
+region = Rect2(431, 10, 415, 480)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lilbs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lijte")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obvgh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1g7k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obvgh")
+}],
+"loop": true,
+"name": &"angry",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7a5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfcpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3mcrh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tibcl")
+}],
+"loop": true,
+"name": &"smile",
+"speed": 9.0
+}]
+
+[node name="OrderBubble" type="Control" unique_id=191415368]
+custom_minimum_size = Vector2(200, 80)
+layout_mode = 3
+anchor_left = 0.421875
+anchor_top = 0.44444445
+anchor_right = 0.578125
+anchor_bottom = 0.5555556
+offset_bottom = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_o4cvw")
+_complete_particles = ExtResource("2_jbfta")
+metadata/_edit_use_anchors_ = true
+
+[node name="VisualOffset" type="Control" parent="." unique_id=723479806]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BubbleImage" type="NinePatchRect" parent="VisualOffset" unique_id=917400216]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_4q7t4")
+region_rect = Rect2(1, 0, 3962.3286, 3297.856)
+
+[node name="Content" type="HBoxContainer" parent="VisualOffset" unique_id=1187220374]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.12704986
+anchor_top = 0.3463749
+anchor_right = 0.63204986
+anchor_bottom = 0.8799998
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="SushiIcon" type="TextureRect" parent="VisualOffset/Content" unique_id=1626659613]
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_ijd0h")
+expand_mode = 3
+
+[node name="PrepTimeLabel" type="Label" parent="VisualOffset/Content" unique_id=993931531]
+custom_minimum_size = Vector2(50, 10)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.078431375, 0.078431375, 0.078431375, 1)
+theme_override_fonts/font = ExtResource("5_lijte")
+theme_override_font_sizes/font_size = 21
+text = "5s"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="WaitTimeProgressBar" type="TextureProgressBar" parent="VisualOffset" unique_id=1124636125]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6825
+anchor_top = 0.325
+anchor_right = 0.8575
+anchor_bottom = 0.80691147
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.1
+value = 50.0
+fill_mode = 5
+nine_patch_stretch = true
+texture_under = ExtResource("2_ij660")
+texture_over = ExtResource("3_o4cvw")
+texture_progress = ExtResource("4_gebbi")
+metadata/_edit_use_anchors_ = true
+
+[node name="WaitTimeLabel" type="Label" parent="VisualOffset" unique_id=936667443]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6975
+anchor_top = 0.5125
+anchor_right = 0.8475
+anchor_bottom = 0.7125
+offset_left = 1.5
+offset_right = -1.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_lijte")
+theme_override_font_sizes/font_size = 15
+text = "25.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="VIPIcon" type="TextureRect" parent="VisualOffset" unique_id=1212651547]
+layout_mode = 0
+offset_left = -4.5
+offset_top = -4.0
+offset_right = 56.544445
+offset_bottom = 37.0
+texture = ExtResource("7_gebbi")
+expand_mode = 1
+
+[node name="SushiSprite" type="Sprite2D" parent="." unique_id=396509665]
+position = Vector2(91, 123)
+scale = Vector2(0.23928568, 0.23928568)
+texture = ExtResource("2_ijd0h")
+
+[node name="CustomerSprite" type="AnimatedSprite2D" parent="." unique_id=796062776]
+position = Vector2(93, 125)
+scale = Vector2(0.23928568, 0.23928568)
+sprite_frames = SubResource("SpriteFrames_lilbs")
+animation = &"smile"
+
+[node name="CompleteSound" type="AudioStreamPlayer" parent="." unique_id=651702268]
+stream = ExtResource("9_rb1cb")
+
+[node name="AngrySound" type="AudioStreamPlayer" parent="." unique_id=425991609]
+stream = ExtResource("12_4q7t4")
+volume_db = 6.0
+bus = &"SFX"

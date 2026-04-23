@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://djivn7blxbv2h"]
+
+[ext_resource type="Script" uid="uid://b4fh3v271kad4" path="res://scripts/install_click_sfx.gd" id="1_gpg6u"]
+[ext_resource type="AudioStream" uid="uid://b6qfn6vlw2ke3" path="res://assets/audio/sfx/ui_button_press.mp3" id="1_sdylp"]
+
+[node name="InstallClickSFX" type="Node" unique_id=1073429855]
+script = ExtResource("1_gpg6u")
+
+[node name="ClickSFX" type="AudioStreamPlayer" parent="." unique_id=2100495532]
+stream = ExtResource("1_sdylp")
+bus = &"Music"

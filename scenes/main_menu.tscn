@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://c1wc7hdj0ustx"]
+
+[ext_resource type="Script" uid="uid://daws8kd0cmyn" path="res://scripts/main_menu.gd" id="1_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://d2x23mqyhugec" path="res://assets/background/main_menu_bg.jpg" id="1_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://8p8ttl8w2drx" path="res://assets/sushi_scramble_logo.png" id="1_l6cm7"]
+[ext_resource type="Theme" uid="uid://4f06xkrqnanx" path="res://themes/button_theme.tres" id="4_oa1go"]
+[ext_resource type="PackedScene" uid="uid://pagfjchu2dgh" path="res://scenes/animation.tscn" id="4_rtw2f"]
+[ext_resource type="AudioStream" uid="uid://dsjl7cbs3lwmi" path="res://assets/audio/music/prettysleepy-koto-traditional-japanese-music-264711.mp3" id="4_wu84c"]
+[ext_resource type="PackedScene" uid="uid://djivn7blxbv2h" path="res://scenes/install_click_sfx.tscn" id="5_oa1go"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bqqt6"]
+texture = ExtResource("1_ekxnf")
+modulate_color = Color(1, 1, 1, 0.35686275)
+
+[node name="MainMenu" type="Control" unique_id=85845992]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_bqqt6")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=559432736]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.73333335, 0.52156866, 0.2901961, 1)
+
+[node name="BackgroundImage" type="Panel" parent="." unique_id=401280205]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_bqqt6")
+
+[node name="Logo" type="TextureRect" parent="." unique_id=1347131950]
+custom_minimum_size = Vector2(500, 300)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.20146999
+anchor_top = 0.003993056
+anchor_right = 0.79853
+anchor_bottom = 0.62100756
+offset_bottom = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_l6cm7")
+expand_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=332933672]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3046875
+anchor_top = 0.61388886
+anchor_right = 0.6953125
+anchor_bottom = 0.8972222
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 27
+metadata/_edit_use_anchors_ = true
+
+[node name="StartButton" type="Button" parent="ButtonsContainer" unique_id=401971315]
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("4_oa1go")
+text = "Start"
+
+[node name="OptionsButton" type="Button" parent="ButtonsContainer" unique_id=1619729504]
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("4_oa1go")
+text = "Options"
+
+[node name="ExitButton" type="Button" parent="ButtonsContainer" unique_id=770621609]
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("4_oa1go")
+text = "Exit
+"
+
+[node name="Animation" parent="." unique_id=1958541760 instance=ExtResource("4_rtw2f")]
+
+[node name="InstallClickSFX" parent="." unique_id=1073429855 instance=ExtResource("5_oa1go")]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=572296300]
+stream = ExtResource("4_wu84c")
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
+
+[connection signal="pressed" from="ButtonsContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="ButtonsContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="ButtonsContainer/ExitButton" to="." method="_on_exit_button_pressed"]

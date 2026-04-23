@@ -1,0 +1,18 @@
+enum ALGORITHM {
+	NONE = 0,
+	FCFS = 1,
+	SJF = 2,
+	SRJF = 3,
+	PRIORITY = 4,
+	RR = 5
+}
+
+enum SUSHI {
+	SALMON,
+	TUNA,
+	SHRIMP,
+	TAMAGO,
+	IKURA,
+	UNI,
+	CUCUMBER
+}
