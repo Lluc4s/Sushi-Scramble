@@ -59,6 +59,21 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 shadow_size = 2
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwhvy"]
+bg_color = Color(0.62352943, 0.20392157, 0.57254905, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6abfs"]
+bg_color = Color(0.5058824, 0.14901961, 0.4627451, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [resource]
 Button/colors/font_color = Color(1, 1, 1, 1)
 Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
@@ -84,3 +99,10 @@ Button/styles/focus = SubResource("StyleBoxFlat_bpa63")
 Button/styles/hover = SubResource("StyleBoxFlat_gw5y6")
 Button/styles/normal = SubResource("StyleBoxFlat_svtp6")
 Button/styles/pressed = SubResource("StyleBoxFlat_j2gb5")
+PopupMenu/constants/indent = 50
+PopupMenu/constants/separator_outline_size = 15
+PopupMenu/constants/v_separation = 10
+PopupMenu/font_sizes/font_size = 28
+PopupMenu/fonts/font = ExtResource("1_qnv5y")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_kwhvy")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_6abfs")

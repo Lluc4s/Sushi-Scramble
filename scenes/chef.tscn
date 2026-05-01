@@ -11,6 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://vgx3u818b8at" path="res://assets/sprite_frames/making_tamago_sushi_sprite_frame.png" id="6_kc83r"]
 [ext_resource type="Texture2D" uid="uid://dcp386q02jko4" path="res://assets/sprite_frames/making_tuna_nigiri_sprite_frame.png" id="7_vrc8l"]
 [ext_resource type="Texture2D" uid="uid://bhpw777kb5dp6" path="res://assets/sprite_frames/making_uni_sushi_sprite_frame.png" id="8_0nwfm"]
+[ext_resource type="Texture2D" uid="uid://bnqp22av4kyf1" path="res://assets/progress_bar/under_timer_bar.png" id="12_vrc8l"]
+[ext_resource type="Texture2D" uid="uid://voln2kvdmfdh" path="res://assets/progress_bar/over_timer_bar.png" id="13_0nwfm"]
+[ext_resource type="Texture2D" uid="uid://xl71llol4qsp" path="res://assets/progress_bar/progress_timer_bar.png" id="14_o0elo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kc83r"]
 bg_color = Color(0.6, 0.6, 0.6, 0.5254902)
@@ -526,3 +529,38 @@ position = Vector2(592.50006, 488.42188)
 scale = Vector2(0.796875, 0.79687494)
 sprite_frames = SubResource("SpriteFrames_26sx3")
 animation = &"shaping_rice"
+
+[node name="QuantumTimeProgressBar" type="TextureProgressBar" parent="." unique_id=122272986]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5367187
+anchor_top = 0.43333334
+anchor_right = 0.6015626
+anchor_bottom = 0.5541667
+offset_right = -6.1035156e-05
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.1
+value = 100.0
+fill_mode = 5
+nine_patch_stretch = true
+texture_under = ExtResource("12_vrc8l")
+texture_over = ExtResource("13_0nwfm")
+texture_progress = ExtResource("14_o0elo")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="QuantumTimeProgressBar" unique_id=2032287051]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.11494253
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_7kiq7")
+theme_override_font_sizes/font_size = 32
+text = "2.5"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

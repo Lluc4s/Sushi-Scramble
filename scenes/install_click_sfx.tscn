@@ -8,4 +8,4 @@ script = ExtResource("1_gpg6u")
 
 [node name="ClickSFX" type="AudioStreamPlayer" parent="." unique_id=2100495532]
 stream = ExtResource("1_sdylp")
-bus = &"Music"
+bus = &"SFX"

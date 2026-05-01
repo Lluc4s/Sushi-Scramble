@@ -70,24 +70,19 @@ theme_override_constants/separation = 27
 metadata/_edit_use_anchors_ = true
 
 [node name="StartButton" type="Button" parent="ButtonsContainer" unique_id=401971315]
-custom_minimum_size = Vector2(0, 65)
+custom_minimum_size = Vector2(0, 90)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("4_oa1go")
+theme_override_font_sizes/font_size = 38
 text = "Start"
 
-[node name="OptionsButton" type="Button" parent="ButtonsContainer" unique_id=1619729504]
-custom_minimum_size = Vector2(0, 65)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme = ExtResource("4_oa1go")
-text = "Options"
-
 [node name="ExitButton" type="Button" parent="ButtonsContainer" unique_id=770621609]
-custom_minimum_size = Vector2(0, 65)
+custom_minimum_size = Vector2(0, 90)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("4_oa1go")
+theme_override_font_sizes/font_size = 38
 text = "Exit
 "
 
@@ -102,5 +97,4 @@ autoplay = true
 bus = &"Music"
 
 [connection signal="pressed" from="ButtonsContainer/StartButton" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="ButtonsContainer/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="ButtonsContainer/ExitButton" to="." method="_on_exit_button_pressed"]

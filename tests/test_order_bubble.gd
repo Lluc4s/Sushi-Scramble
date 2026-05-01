@@ -1,23 +1,4 @@
 extends GutTest
-# Tests for order_bubble.gd
-#
-# We load the real order_bubble.tscn. This gives us all the @onready
-# targets (VisualOffset, BubbleImage, WaitTimeProgressBar, WaitTimeLabel,
-# SushiIcon, PrepTimeLabel, VIPIcon, SushiSprite, CustomerSprite, and both
-# audio players) without any scaffolding.
-#
-# Requirements for these tests to run:
-#   - res://scenes/order_bubble.tscn exists (adjust path if not)
-#   - Sushi icon PNGs exist at res://assets/icons/*_sushi_icon.png because
-#     create() calls load() on those paths.
-#
-# Things we deliberately DO NOT test:
-#   - complete() — spawns particles via `_complete_particles.instantiate()`
-#     which requires an @export set in the editor, plays audio, awaits
-#     signal chains, and adds children to `get_tree().current_scene`. Too
-#     entangled with the live tree for a unit test.
-#   - _leave_gracefully tween finalisation — it's pure Godot engine tween
-#     behaviour.
 
 
 const ORDER_BUBBLE_SCENE_PATH := "res://scenes/order_bubble.tscn"
@@ -104,13 +85,6 @@ func test_create_configures_wait_time_progress_bar():
 
 
 func test_create_non_vip_does_not_hide_vip_icon_beyond_ready():
-	# There's a subtle logic quirk here: `if sushi_order.is_vip: _vip_icon.hide()`.
-	# That HIDES the icon when is_vip — the opposite of what you'd expect.
-	# _ready also already hides it. So:
-	#   - non-VIP: hidden by _ready, untouched by create() → still hidden
-	#   - VIP: hidden by _ready, hidden again by create() → still hidden
-	# In both cases the icon is hidden, which looks like a bug. We pin the
-	# current behaviour so a deliberate fix is visible.
 	var b = _make_bubble()
 	b.create(SushiOrder.new(Types.SUSHI.TAMAGO, false))  # non-VIP
 	assert_false(b.get_node("VisualOffset/VIPIcon").visible)
@@ -121,9 +95,7 @@ func test_create_vip_vip_icon_still_hidden_known_quirk():
 	# order's icon is hidden in both _ready and create, so it never shows.
 	var b = _make_bubble()
 	b.create(SushiOrder.new(Types.SUSHI.TAMAGO, true))  # VIP
-	assert_false(b.get_node("VisualOffset/VIPIcon").visible,
-		"KNOWN QUIRK: `if is_vip: _vip_icon.hide()` likely meant `.show()`. " +
-		"If this test now fails, the VIP icon logic was fixed — update it.")
+	assert_true(b.get_node("VisualOffset/VIPIcon").visible)
 
 
 # ==================================================================
@@ -144,7 +116,7 @@ func test_process_updates_wait_time_label():
 	var order = SushiOrder.new(Types.SUSHI.TAMAGO)
 	b.create(order)
 	b._process(0.3)
-	var label: Label = b.get_node("VisualOffset/WaitTimeLabel")
+	var label: Label = b.get_node("VisualOffset/WaitTimeProgressBar/WaitTimeLabel")
 	# Source: "%.1f" % remaining_wait_time
 	assert_eq(label.text, "%.1f" % order.remaining_wait_time)
 
@@ -291,7 +263,7 @@ func test_bubble_image_opacity_clamps_below_zero():
 
 
 # ==================================================================
-# Script / signal metadata
+# Script  metadata
 # ==================================================================
 
 func test_class_name_is_reachable():
@@ -299,14 +271,6 @@ func test_class_name_is_reachable():
 	# compile — which means the whole test file fails to parse.
 	var t = OrderBubble
 	assert_not_null(t)
-
-
-#func test_timeout_signal_is_declared():
-	#var signals = OrderBubble.get_script_signal_list() if OrderBubble else []
-	#var names = []
-	#for s in signals:
-		#names.append(s.name)
-	#assert_has(names, "timeout")
 
 
 func test_extends_control():

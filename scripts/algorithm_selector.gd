@@ -19,6 +19,7 @@ func _ready() -> void:
 
 func reset():
 	select(0)
+	_on_item_selected(0)
 	emit_signal("algorithm_changed", get_item_id(0))
 	disabled = false
 	_spin_box.set_value_no_signal(DEFAULT_QUANTUM_TIME)
@@ -33,18 +34,18 @@ func only_show(algorithm: Types.ALGORITHM):
 	show_popup()
 
 
-#func get_quantum_time() -> float:
-	#return _spin_box.value
-
-
 func _on_item_selected(index: int) -> void:
 	var selected_algorithm: Types.ALGORITHM = get_item_id(index)
+	emit_signal("algorithm_changed", selected_algorithm)
+	
 	if selected_algorithm == Types.ALGORITHM.RR:
 		_round_robin_panel.show()
 		emit_signal("round_robin_quantum_changed", _spin_box.value)
 	else:
 		_round_robin_panel.hide()
-	emit_signal("algorithm_changed", selected_algorithm)
+		
+	for i in get_item_count():
+		set_item_disabled(i, i == index)
 
 
 func _on_spin_box_value_changed(new_value: float) -> void:

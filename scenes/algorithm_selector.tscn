@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://4f06xkrqnanx" path="res://themes/button_theme.tres" id="1_ebr1f"]
 [ext_resource type="Script" uid="uid://d3buqdslnu1sd" path="res://scripts/algorithm_selector.gd" id="1_tlw86"]
+[ext_resource type="FontFile" uid="uid://by6duaqr68rjq" path="res://assets/fonts/MadimiOne-Regular.ttf" id="3_aeoh3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tlw86"]
 bg_color = Color(0.5058824, 0.14901961, 0.4627451, 1)
@@ -23,7 +24,6 @@ grow_vertical = 0
 theme = ExtResource("1_ebr1f")
 alignment = 1
 selected = 0
-allow_reselect = true
 item_count = 6
 popup/item_0/text = "None"
 popup/item_0/id = 0
@@ -32,11 +32,11 @@ popup/item_1/separator = true
 popup/item_2/text = "FCFS"
 popup/item_2/id = 1
 popup/item_3/text = "SRJF"
-popup/item_3/id = 3
+popup/item_3/id = 2
 popup/item_4/text = "Priority"
-popup/item_4/id = 4
+popup/item_4/id = 3
 popup/item_5/text = "Round Robin"
-popup/item_5/id = 5
+popup/item_5/id = 4
 script = ExtResource("1_tlw86")
 
 [node name="RoundRobinPanel" type="PanelContainer" parent="." unique_id=555740401]
@@ -66,6 +66,7 @@ theme_override_constants/separation = 20
 [node name="Label" type="Label" parent="RoundRobinPanel/MarginContainer/HBoxContainer" unique_id=81504319]
 layout_mode = 2
 size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("3_aeoh3")
 text = "Quantum (s):"
 
 [node name="SpinBox" type="SpinBox" parent="RoundRobinPanel/MarginContainer/HBoxContainer" unique_id=1409919534]

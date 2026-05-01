@@ -1,16 +1,4 @@
 extends GutTest
-# Tests for scheduling_manager.gd
-#
-# We instantiate the real scheduling_manager.tscn. It already contains
-# $Chef, $ArrivalOrders, and $ReadyQueue as children, so we don't manually
-# wire anything up.
-#
-# Since we're using the real scene, "did we call chef.stop()?" style
-# assertions become observable-state checks: was the chef idle afterward?
-# Is the paused order back in the ready queue? Is the new order in the
-# queue too?
-#
-# Adjust SCHEDULING_MANAGER_SCENE_PATH if your scene lives elsewhere.
 
 
 const SCHEDULING_MANAGER_SCENE_PATH := "res://scenes/scheduling_manager.tscn"
@@ -25,9 +13,6 @@ func _make_manager() -> SchedulingManager:
 	add_child_autofree(sm)
 	return sm
 
-
-# How many orders sit in the ready queue's inner container. Counting real
-# children means we're verifying the end-to-end effect of add/remove.
 func _queue_size(sm: SchedulingManager) -> int:
 	var container = sm.ready_queue.get_node("HBoxContainer/QueueBox/QueueContainer")
 	return container.get_child_count()
@@ -55,7 +40,7 @@ func _queue_order_at(sm: SchedulingManager, index: int) -> SushiOrder:
 func test_set_algorithm_updates_ready_queue_state():
 	var sm = _make_manager()
 	sm.set_algorithm(Types.ALGORITHM.FCFS)
-	assert_eq(sm.ready_queue.current_algorithm, Types.ALGORITHM.FCFS)
+	assert_eq(sm.selected_algorithm, Types.ALGORITHM.FCFS)
 
 
 func test_set_algorithm_to_each_type():
@@ -64,7 +49,7 @@ func test_set_algorithm_to_each_type():
 	for algo in [Types.ALGORITHM.FCFS, Types.ALGORITHM.SRJF,
 				 Types.ALGORITHM.PRIORITY, Types.ALGORITHM.RR]:
 		sm.set_algorithm(algo)
-		assert_eq(sm.ready_queue.current_algorithm, algo,
+		assert_eq(sm.selected_algorithm, algo,
 			"set_algorithm(%s) should stick" % Types.ALGORITHM.keys()[algo])
 
 
@@ -120,7 +105,7 @@ func test_set_algorithm_preserves_elapsed_prep_on_paused_order():
 func test_set_quantum_time_updates_chef():
 	var sm = _make_manager()
 	sm.set_quantum_time(3.5)
-	assert_eq(sm.chef.quantum_time, 3.5)
+	assert_eq(sm.selected_quantum_time, 3.5)
 
 
 func test_set_quantum_time_accepts_zero():
@@ -128,7 +113,7 @@ func test_set_quantum_time_accepts_zero():
 	# on `quantum_time > 0.0`.
 	var sm = _make_manager()
 	sm.set_quantum_time(0.0)
-	assert_eq(sm.chef.quantum_time, 0.0)
+	assert_eq(sm.selected_quantum_time, 0.0)
 
 
 func test_set_quantum_time_repeatedly():
@@ -136,7 +121,7 @@ func test_set_quantum_time_repeatedly():
 	var sm = _make_manager()
 	for v in [1.0, 2.5, 0.5, 10.0]:
 		sm.set_quantum_time(v)
-		assert_eq(sm.chef.quantum_time, v)
+		assert_eq(sm.selected_quantum_time, v)
 
 
 # ==================================================================
@@ -414,7 +399,7 @@ func test_quantum_end_to_end_via_process_tick():
 	sm.set_algorithm(Types.ALGORITHM.RR)
 	sm.set_quantum_time(2.0)
 	var long_job = SushiOrder.new(Types.SUSHI.TUNA)  # 16s
-	sm.chef.prep(long_job)
+	sm.chef.prep(long_job, sm.selected_quantum_time)
 	sm.chef._process(2.0)  # quantum reached
 	assert_false(sm.chef.is_prep(),
 		"Quantum expiry should leave the chef idle")
@@ -446,7 +431,7 @@ func test_process_dispatches_queued_order_when_chef_idle():
 func test_process_does_not_dispatch_when_algorithm_is_none():
 	# If the user hasn't picked an algorithm yet, the queue should freeze.
 	var sm = _make_manager()
-	sm.ready_queue.current_algorithm = Types.ALGORITHM.NONE
+	sm.selected_algorithm = Types.ALGORITHM.NONE
 	var order = SushiOrder.new(Types.SUSHI.TAMAGO)
 	# We can't call add_new_order here — it would match on NONE too. Insert
 	# directly into the queue instead.
@@ -478,15 +463,6 @@ func test_process_does_not_dispatch_when_chef_busy():
 
 	assert_eq(sm.chef.current_prep_order, active,
 		"Active prep should be preserved across ticks")
-
-
-# ==================================================================
-# get_all_orders
-# ==================================================================
-
-func test_get_all_orders_empty_initially():
-	var sm = _make_manager()
-	assert_eq(sm.get_all_orders().size(), 0)
 
 
 # ==================================================================

@@ -11,8 +11,9 @@ config_version=5
 [application]
 
 config/name="sushi_scramble"
-run/main_scene="uid://dimnrcu7x4soh"
+run/main_scene="uid://c1wc7hdj0ustx"
 config/features=PackedStringArray("4.6", "Forward Plus")
+run/max_fps=60
 config/icon="res://icon.svg"
 
 [audio]
@@ -24,6 +25,10 @@ buses/default_bus_layout="uid://4hcdb44hrxgt"
 Types="*uid://bigy4pbhm5qmi"
 DialogueManager="*uid://c3rodes2l3gxb"
 
+[debug]
+
+settings/stdout/print_fps=true
+
 [dialogue_manager]
 
 runtime/balloon_path="res://dialogues/dialogue_balloon/balloon.tscn"
@@ -33,6 +38,7 @@ runtime/balloon_path="res://dialogues/dialogue_balloon/balloon.tscn"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/size/resizable=false
+window/size/maximize_disabled=true
 
 [editor_plugins]
 
@@ -49,3 +55,4 @@ locale/translations_pot_files=PackedStringArray("res://dialogues/tutorial.dialog
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_s3tc_bptc=true

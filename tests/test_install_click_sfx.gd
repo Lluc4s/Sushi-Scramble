@@ -1,20 +1,4 @@
 extends GutTest
-# Tests for install_click_sfx.gd
-#
-# InstallClickSFX has a scene — we instantiate it instead of building a
-# FakeAudio stub. The scene bundles the script's node with its $ClickSFX
-# child (an AudioStreamPlayer), so @onready resolves naturally.
-#
-# To avoid actually playing audio during tests, we clear the stream on
-# the ClickSFX player. Calling play() on a player with no stream is a
-# no-op rather than an error.
-#
-# _ready() walks get_parent() to find buttons. That means we must add
-# the installer as a child of the parent we're testing — which parents
-# must exist in the scene tree BEFORE the installer is added so _ready
-# can see them.
-#
-# Adjust INSTALL_CLICK_SFX_SCENE_PATH if yours lives elsewhere.
 
 
 const INSTALL_CLICK_SFX_SCENE_PATH := "res://scenes/install_click_sfx.tscn"

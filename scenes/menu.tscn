@@ -4,7 +4,7 @@
 [ext_resource type="Shader" uid="uid://c70lo8fsdpcxg" path="res://shaders/blur.gdshader" id="2_mhnvy"]
 [ext_resource type="Texture2D" uid="uid://du3y0s4touyjb" path="res://assets/boxes/menu_box.png" id="2_vjb58"]
 [ext_resource type="Texture2D" uid="uid://tcxqbrv34aba" path="res://assets/icons/x_mark_icon.png" id="3_con2f"]
-[ext_resource type="FontFile" uid="uid://2ou0osl6s2dp" path="res://assets/fonts/Ubuntu-Title.ttf" id="5_13sgg"]
+[ext_resource type="FontFile" uid="uid://by6duaqr68rjq" path="res://assets/fonts/MadimiOne-Regular.ttf" id="5_13sgg"]
 [ext_resource type="Texture2D" uid="uid://dpw8xue1lufsk" path="res://assets/icons/music_icon.png" id="5_g3eks"]
 [ext_resource type="Texture2D" uid="uid://b0jfvekmty0x" path="res://assets/icons/volume_icon.png" id="6_v86rl"]
 [ext_resource type="Theme" uid="uid://4f06xkrqnanx" path="res://themes/button_theme.tres" id="7_v86rl"]
@@ -113,7 +113,8 @@ icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Title" type="Label" parent="MenuPanel" unique_id=497855694]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.27
 anchor_top = 0.024
 anchor_right = 0.73
@@ -122,10 +123,11 @@ offset_left = -1.5258789e-05
 theme_override_colors/font_outline_color = Color(0.5058824, 0.14901961, 0.4627451, 1)
 theme_override_constants/outline_size = 40
 theme_override_fonts/font = ExtResource("5_13sgg")
-theme_override_font_sizes/font_size = 68
+theme_override_font_sizes/font_size = 58
 text = "Menu Title"
 horizontal_alignment = 1
 vertical_alignment = 1
+uppercase = true
 metadata/_edit_use_anchors_ = true
 
 [node name="ContentsContainer" type="CenterContainer" parent="MenuPanel" unique_id=1513656712]
@@ -134,9 +136,9 @@ layout_direction = 4
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.18
-anchor_top = 0.23299998
+anchor_top = 0.21599999
 anchor_right = 0.805
-anchor_bottom = 0.533
+anchor_bottom = 0.55
 grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
@@ -209,7 +211,6 @@ step = 2.0
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-metadata/_edit_group_ = true
 
 [node name="ScoreLabel" type="Label" parent="MenuPanel/ContentsContainer/Score" unique_id=645206936]
 layout_mode = 2
@@ -233,23 +234,22 @@ vertical_alignment = 1
 [node name="Restart&QuitButtons" type="VBoxContainer" parent="MenuPanel" unique_id=1461226076]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.18
+anchor_left = 0.26875
 anchor_top = 0.567
-anchor_right = 0.805
-anchor_bottom = 0.927
-offset_bottom = -30.0
+anchor_right = 0.74875
+anchor_bottom = 0.867
 theme_override_constants/separation = 20
 metadata/_edit_use_anchors_ = true
 
 [node name="RestartButton" type="Button" parent="MenuPanel/Restart&QuitButtons" unique_id=914450016]
-custom_minimum_size = Vector2(500, 65)
+custom_minimum_size = Vector2(100, 65)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("7_v86rl")
 text = "Restart"
 
 [node name="QuitButton" type="Button" parent="MenuPanel/Restart&QuitButtons" unique_id=1823337027]
-custom_minimum_size = Vector2(500, 65)
+custom_minimum_size = Vector2(100, 65)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("7_v86rl")

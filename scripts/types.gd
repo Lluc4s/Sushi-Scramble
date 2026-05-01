@@ -1,10 +1,11 @@
+extends Node
+
 enum ALGORITHM {
 	NONE = 0,
 	FCFS = 1,
-	SJF = 2,
-	SRJF = 3,
-	PRIORITY = 4,
-	RR = 5
+	SRJF = 2,
+	PRIORITY = 3,
+	RR = 4
 }
 
 enum SUSHI {

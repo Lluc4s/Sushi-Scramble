@@ -9,6 +9,8 @@ class_name Game
 @onready var background_music = $BackgroundMusic
 @onready var game_over_sfx = $GameOverSFX
 @onready var animation_player = $Animation
+
+var skip_tutorial: bool = false
 # ───────────────────────────────────────────────── Difficulty state
 var time_elapsed: float = 0.0
 var difficulty: float = 0.0 # smooth 0.0 → 1.0
@@ -19,20 +21,23 @@ const MAX_ARRIVAL_ORDERS_COUNT = 5
 const BURST_PROB_MAX  = 0.8 # burst chance ceiling at full difficulty
 
 # Sushi types grouped by prep time — used to build meaningful burst patterns
-const SHORT_TYPES = [Types.SUSHI.TAMAGO, Types.SUSHI.CUCUMBER]              # 3 s
-const MEDIUM_TYPES = [Types.SUSHI.IKURA, Types.SUSHI.SHRIMP, Types.SUSHI.UNI]  # 6–8 s
-const LONG_TYPES  = [Types.SUSHI.TUNA, Types.SUSHI.SALMON]                  # 10–15 s
+const SHORT_TYPES = [Types.SUSHI.TAMAGO, Types.SUSHI.CUCUMBER] 
+const MEDIUM_TYPES = [Types.SUSHI.IKURA, Types.SUSHI.SHRIMP, Types.SUSHI.UNI]
+const LONG_TYPES  = [Types.SUSHI.TUNA, Types.SUSHI.SALMON]
 
 
-# ───────────────────────────────────────────────── Lifecycle
+# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	set_process(false)
 	animation_player.play("fade_in")
 	await animation_player.animation_finished
-	DialogueManager.show_dialogue_balloon(load("res://dialogues/tutorial.dialogue"), "ask", [self])
+	if skip_tutorial:
+		_start_game()
+	else:
+		DialogueManager.show_dialogue_balloon(load("res://dialogues/tutorial.dialogue"), "ask", [self])
 	
 
-
+# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	time_elapsed += delta
 	hud.update_time_elapsed(time_elapsed)
@@ -43,9 +48,9 @@ func _process(delta: float) -> void:
 		var burst_prob = lerp(0.35, BURST_PROB_MAX, difficulty)
 		var chance = randf()
 		if chance <= burst_prob:
-			await _spawn_burst()
+			_spawn_burst()
 		else:
-			await _spawn_single()
+			_spawn_single()
 			
 		# Interval shrinks from 1.5–3.0 s  →  0.4–1.2 s as difficulty rises
 		var t_max = lerp(15.0, 10.0, difficulty)
@@ -67,39 +72,59 @@ func _start_game() -> void:
 
 # -------------------------------------- Spawn --------------------------------------
 func _spawn_single() -> void:
-	while scheduling_manager.arrival_orders.count() >= 4:
-		await get_tree().process_frame
-	# Completely random type, VIP chance grows slightly with difficulty
+	# If there's more than 4 order in the arrival orders, just skip it
+	if scheduling_manager.arrival_orders.count() >= 4:
+		return
+	# Completely random type, no VIP
 	var type = Types.SUSHI.values().pick_random()
-	var is_vip = randf() < lerp(0.10, 0.30, difficulty)
-	scheduling_manager.add_new_order(SushiOrder.new(type, is_vip, difficulty))
+	scheduling_manager.add_new_order(SushiOrder.new(type, false, difficulty))
 
 
 func _spawn_burst() -> void:
-	print("burst")
-	var count = randi_range(2, 4)
-	print("count: " + str(count))
-	while scheduling_manager.arrival_orders.count() > 0:
-		await get_tree().process_frame
+	var available_space = MAX_ARRIVAL_ORDERS_COUNT - scheduling_manager.arrival_orders.count()
+	# Need at least 3 slots free for a burst to feel like a burst
+	if available_space <= 2:
+		return
+	
+	# Pick a random burst size that fits in the available space
+	var count = randi_range(3, available_space)
+	print("burst count: " + str(count))
 	
 	var burst_type = [Types.ALGORITHM.SRJF, Types.ALGORITHM.PRIORITY, Types.ALGORITHM.RR].pick_random()
+	var orders_to_spawn: Array[SushiOrder] = []
+	
 	match burst_type:
-		# One long task + 1–3 short tasks  →  rewards SJF
+		# Mix of long and short → SRJF pulls shorts forward, FCFS suffers
 		Types.ALGORITHM.SRJF:
-			scheduling_manager.add_new_order(SushiOrder.new(LONG_TYPES.pick_random(), false, difficulty)) # the long one
-			for i in count:
-				scheduling_manager.add_new_order(SushiOrder.new(SHORT_TYPES.pick_random(), false, difficulty)) # short fillers
-
-		# 2–4 VIP tasks in a row  →  rewards Priority Scheduling
+			var long_count = randi_range(1, min(2, count - 2))
+			var short_count = count - long_count
+			for i in long_count:
+				orders_to_spawn.append(SushiOrder.new(LONG_TYPES.pick_random(), false, difficulty))
+			for i in short_count:
+				orders_to_spawn.append(SushiOrder.new(SHORT_TYPES.pick_random(), false, difficulty))
+		
+		# 1–2 VIPs in a crowd of regulars → VIPs need to jump the queue
 		Types.ALGORITHM.PRIORITY:
-			for i in count:
-				scheduling_manager.add_new_order(SushiOrder.new(MEDIUM_TYPES.pick_random(), true, difficulty)) # all VIP
-
-		# Mixed types, no VIPs  →  rewards Round Robin
-		Types.ALGORITHM.RR:
-			for i in count:
+			var vip_count = randi_range(1, min(2, count - 2))
+			var normal_count = count - vip_count
+			for i in vip_count:
+				orders_to_spawn.append(SushiOrder.new(MEDIUM_TYPES.pick_random(), true, difficulty))
+			for i in normal_count:
 				var type = Types.SUSHI.values().pick_random()
-				scheduling_manager.add_new_order(SushiOrder.new(type, false, difficulty)) # no VIPs, fair spread
+				orders_to_spawn.append(SushiOrder.new(type, false, difficulty))
+		
+		# Varied lengths, no VIPs → RR keeps everyone making visible progress
+		Types.ALGORITHM.RR:
+			# Guarantee variety: at least one long, one short, rest random
+			orders_to_spawn.append(SushiOrder.new(LONG_TYPES.pick_random(), false, difficulty))
+			orders_to_spawn.append(SushiOrder.new(SHORT_TYPES.pick_random(), false, difficulty))
+			for i in count - 2:
+				var type = Types.SUSHI.values().pick_random()
+				orders_to_spawn.append(SushiOrder.new(type, false, difficulty))
+	
+	orders_to_spawn.shuffle()
+	for order in orders_to_spawn:
+		scheduling_manager.add_new_order(order)
 
 
 # -------------------------------------- Tutorials --------------------------------------
@@ -125,11 +150,18 @@ func demo(algorithm: Types.ALGORITHM) -> void:
 			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.CUCUMBER))
 			number_of_orders_to_wait = 3
 		Types.ALGORITHM.PRIORITY:
-			pass
-		Types.ALGORITHM.RR:
-			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.IKURA))
 			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.TAMAGO))
+			await get_tree().create_timer(2.0).timeout
+			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.SHRIMP))
+			await get_tree().create_timer(2.0).timeout
+			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.CUCUMBER, true))
+			number_of_orders_to_wait = 3
+		Types.ALGORITHM.RR:
 			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.CUCUMBER))
+			await get_tree().create_timer(1.0).timeout
+			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.SHRIMP))
+			await get_tree().create_timer(1.0).timeout
+			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.TUNA))
 			number_of_orders_to_wait = 3
 	while hud.get_total_orders() < number_of_orders_to_wait:
 		await get_tree().process_frame
@@ -154,10 +186,12 @@ func show_limitation(algorithm: Types.ALGORITHM) -> void:
 			await get_tree().create_timer(2.0).timeout
 			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.TAMAGO))
 			number_of_orders_to_wait = 4
-		Types.ALGORITHM.RR:
-			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.SALMON))
+		Types.ALGORITHM.PRIORITY:
 			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.TAMAGO))
-			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.CUCUMBER))
+			await get_tree().create_timer(2.0).timeout
+			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.SHRIMP))
+			await get_tree().create_timer(2.0).timeout
+			scheduling_manager.add_new_order(SushiOrder.new(Types.SUSHI.IKURA, true))
 			number_of_orders_to_wait = 3
 	while hud.get_total_orders() < number_of_orders_to_wait:
 		await get_tree().process_frame
@@ -166,21 +200,35 @@ func show_limitation(algorithm: Types.ALGORITHM) -> void:
 	algorithm_selector.disabled = false
 
 
+# ------------------------------------ Message ---------------------------------------
+func _show_message(text, color):
+	# Create floating message
+	var msg = Label.new()
+	msg.text = text
+	msg.modulate = color
+	msg.position = Vector2(400, 300)  # Center of screen
+	msg.add_theme_font_size_override("font_size", 50)
+	add_child(msg)
+	# Animate and remove
+	var tween = create_tween()
+	tween.tween_property(msg, "position:y", msg.position.y - 100, 1.5)
+	tween.parallel().tween_property(msg, "modulate:a", 0, 1.5)
+	tween.tween_callback(msg.queue_free)
 # -------------------------------------- Signals --------------------------------------
 func _on_algorithm_selector_algorithm_changed(new_algorithm: Types.ALGORITHM) -> void:
-	print("received_new_algo: " + str(new_algorithm))
 	scheduling_manager.set_algorithm(new_algorithm)
 
 
 func _on_algorithm_selector_round_robin_quantum_changed(new_quantum_time: float) -> void:
-	print("received_new_quantum_time: " + str(new_quantum_time))
 	scheduling_manager.set_quantum_time(new_quantum_time)
 
 
 func _on_scheduling_manager_order_finished(sushi_order: SushiOrder, is_served: bool) -> void:
 	hud.add_wait_time(sushi_order.remaining_wait_time)
-	hud.add_score(sushi_order.calculate_score())
 	if is_served:
+		var calculated_score = sushi_order.calculate_score()
+		hud.add_score(calculated_score)
+		if calculated_score > 0: _show_message("+" + str(calculated_score), Color.GREEN)
 		hud.increment_orders_served()
 	else:
 		hud.increment_orders_failed()

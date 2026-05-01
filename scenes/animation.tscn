@@ -111,40 +111,11 @@ tracks/1/keys = {
 "values": [true, false]
 }
 
-[sub_resource type="Animation" id="Animation_u0f4s"]
-resource_name = "fade_out_stay"
-length = 0.9
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Animation/ColorRect:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.9),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Animation/ColorRect:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.9),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, true]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_kvpfn"]
 _data = {
 &"countdown": SubResource("Animation_dinhu"),
 &"fade_in": SubResource("Animation_vtaks"),
-&"fade_out": SubResource("Animation_kvpfn"),
-&"fade_out_stay": SubResource("Animation_u0f4s")
+&"fade_out": SubResource("Animation_kvpfn")
 }
 
 [node name="Animation" type="AnimationPlayer" unique_id=1958541760]
@@ -154,6 +125,8 @@ libraries/ = SubResource("AnimationLibrary_kvpfn")
 script = ExtResource("1_u0f4s")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=915352359]
+visible = false
+modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

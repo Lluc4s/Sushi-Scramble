@@ -20,24 +20,6 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6fi6k"]
-bg_color = Color(0.7440043, 0.031490024, 0.85750824, 1)
-corner_radius_top_left = 25
-corner_radius_top_right = 25
-corner_radius_bottom_right = 25
-corner_radius_bottom_left = 25
-shadow_size = 3
-shadow_offset = Vector2(1, 2)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oo0fn"]
-bg_color = Color(0.56232977, 0.007862736, 0.6504476, 1)
-corner_radius_top_left = 25
-corner_radius_top_right = 25
-corner_radius_bottom_right = 25
-corner_radius_bottom_left = 25
-shadow_size = 3
-shadow_offset = Vector2(1, 2)
-
 [node name="HUD" type="Panel" unique_id=1043910246]
 anchors_preset = 5
 anchor_left = 0.5
@@ -206,8 +188,6 @@ size_flags_horizontal = 6
 size_flags_vertical = 4
 mouse_default_cursor_shape = 2
 theme = ExtResource("3_uo2fv")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_6fi6k")
-theme_override_styles/hover = SubResource("StyleBoxFlat_oo0fn")
 icon = ExtResource("2_oo0fn")
 icon_alignment = 1
 

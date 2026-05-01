@@ -44,8 +44,10 @@ func add_score(add_amount: int) -> void:
 
 
 func add_wait_time(add_amount: float) -> void:
+	if add_amount < 0:
+		push_warning("Negative wait time: %f" % [add_amount])
 	_total_wait_time += add_amount
-	_avg_wait_time_val.text = "%.2f" % (_total_wait_time / orders_served + orders_failed)
+	_avg_wait_time_val.text = "%.2f" % (_total_wait_time / (orders_served + orders_failed))
 
 
 func increment_orders_served() -> void:

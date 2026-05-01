@@ -1,19 +1,7 @@
 extends GutTest
-# Tests for hud.gd
-#
-# HUD is a Panel with many @onready children. For unit testing we:
-#   1. Construct the script with `.new()` (which does NOT call _ready).
-#   2. Manually inject stub Label nodes at the paths HUD expects.
-#   3. Call public methods and inspect state.
-#
-# This approach exercises real logic (score accumulation, life loss, game-over
-# signal emission) without needing the actual .tscn file.
+
 
 const HUD_SCENE_PATH = "res://scenes/hud.tscn"
-
-# ------------------------------------------------------------------
-# Helpers
-# ------------------------------------------------------------------
 
 func _make_hud() -> HUD:
 	var scene := load(HUD_SCENE_PATH) as PackedScene
@@ -153,21 +141,12 @@ func test_pause_signal_emits():
 # ------------------------------------------------------------------
 
 func test_add_wait_time_division_has_operator_precedence_bug():
-	# The current line is:
-	#   "%.2f" % (_total_wait_time / orders_served + orders_failed)
-	# which is parsed as: (_total_wait_time / orders_served) + orders_failed
-	# That's almost certainly a bug — the intent is to divide by
-	# (orders_served + orders_failed). We pin the current (buggy) behaviour so
-	# the fix, when it happens, will be deliberate.
 	var hud = _make_hud()
 	hud.orders_served = 2
 	hud.orders_failed = 3
 	hud.add_wait_time(10.0)  # _total_wait_time becomes 10.0
 	var avg_label: Label = hud.get_node("MarginContainer/HBoxContainer/VBoxContainer/AvgWaitTime/Value")
-	# Buggy: 10/2 + 3 = 8.00
-	# Intended: 10 / (2+3) = 2.00
-	assert_eq(avg_label.text, "8.00",
-		"If this now reads '2.00' the parenthesisation was fixed — update the test.")
+	assert_eq(avg_label.text, "2.00")
 
 
 func test_add_wait_time_first_call_divides_by_zero():

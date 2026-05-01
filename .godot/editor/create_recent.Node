@@ -1,8 +1,9 @@
+Label
+HBoxContainer
 Control
 VBoxContainer
 TextureRect
 MarginContainer
-Label
 Panel
 OptionButton
 CenterContainer
@@ -11,4 +12,3 @@ BoxContainer
 ColorRect
 Node
 CanvasLayer
-AudioStreamPlayer

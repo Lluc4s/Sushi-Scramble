@@ -1,14 +1,7 @@
 extends GutTest
-# Tests for sushi_order.gd
-#
-# SushiOrder is a RefCounted with no node dependencies — we can construct and
-# inspect it directly. The only external touch-point is get_icon_path(), which
-# asserts that a file exists on disk. We only call it when we don't mind that
-# assertion firing.
 
 
-# Expected prep times per sushi type (from SushiOrder._init). Pinning these in
-# the test means any balance change is visible rather than silent.
+# Expected prep times per sushi type.
 const PREP_TIMES := {
 	Types.SUSHI.SALMON: 14.0,
 	Types.SUSHI.TUNA: 16.0,
@@ -20,9 +13,8 @@ const PREP_TIMES := {
 }
 
 
-# ------------------------------------------------------------------
-# Construction & basic state
-# ------------------------------------------------------------------
+# Construction ---------------------------------------------------------------------------
+
 
 func test_init_sets_prep_time_for_each_sushi_type():
 	for sushi_type in PREP_TIMES.keys():
@@ -57,9 +49,6 @@ func test_vip_shortens_wait_time():
 
 
 func test_higher_difficulty_shrinks_wait_budget():
-	# base_wait = sqrt(prep) * lerp(6.0, 3.0, difficulty). Higher difficulty ->
-	# smaller multiplier -> smaller wait_time. This is an important design
-	# property: don't let the difficulty ramp accidentally invert.
 	var easy = SushiOrder.new(Types.SUSHI.SALMON, false, 0.0)
 	var hard = SushiOrder.new(Types.SUSHI.SALMON, false, 1.0)
 	assert_gt(easy.remaining_wait_time, hard.remaining_wait_time,
@@ -73,9 +62,8 @@ func test_initial_remaining_wait_equals_initial_wait_time():
 	assert_almost_eq(order.get_wait_time_ratio(), 1.0, 0.0001)
 
 
-# ------------------------------------------------------------------
-# Derived getters
-# ------------------------------------------------------------------
+# Getters ---------------------------------------------------------------------------
+
 
 func test_get_remaining_prep_time_subtracts_elapsed():
 	var order = SushiOrder.new(Types.SUSHI.TUNA)  # 16s prep
@@ -102,32 +90,15 @@ func test_get_type_name_capitalises():
 	assert_eq(order.get_type_name(), "Salmon")
 
 
-# ------------------------------------------------------------------
-# Scoring
-# ------------------------------------------------------------------
-# Scoring is the most game-critical pure function: if it drifts, players get
-# wrong points. We pin each branch of the piecewise curve.
+# Scoring ---------------------------------------------------------------------------
 
 func test_score_zero_when_ratio_above_one():
-	# The final `else: return 0` branch fires for ratio > 1.0. In normal play
-	# the ratio only decreases from 1.0, so this shouldn't happen — but the
-	# branch exists and we cover it defensively in case future balancing
-	# code ever bumps remaining_wait_time back up.
 	var order = SushiOrder.new(Types.SUSHI.SHRIMP)
 	order.remaining_wait_time = order._initial_wait_time * 1.01  # ratio > 1.0
 	assert_eq(order.calculate_score(), 0)
 
 
 func test_score_best_bracket():
-	# wait_time_ratio <= 0.25 → multiplier 1.5, +100 bonus.
-	#
-	# NOTE: wait_time_ratio = remaining_wait_time / _initial_wait_time, and
-	# remaining_wait_time DECREASES over time from its initial value toward 0.
-	# So ratio = 0.1 means the customer has been waiting a LONG time (90% of
-	# their patience budget consumed). Despite the in-code comment "Served
-	# almost immediately", this branch actually fires when the customer is
-	# about to time out. This may be a bug (the inequalities look inverted),
-	# but we pin the current behaviour.
 	var order = SushiOrder.new(Types.SUSHI.SHRIMP, false, 0.0)  # 8s prep, non-VIP
 	order.remaining_wait_time = order._initial_wait_time * 0.1  # ratio = 0.1
 	# base = 8 * 10 = 80, vip_bonus = 0, time_bonus = 100 -> (80 + 100) * 1.5 = 270
@@ -151,16 +122,14 @@ func test_score_neutral_bracket():
 
 
 func test_score_poor_bracket():
-	# 0.75 < ratio <= 1.0 → multiplier 0.7, -25 bonus
+	# 0.75 < ratio <= 1.0 -> multiplier 0.7, -25 bonus
 	var order = SushiOrder.new(Types.SUSHI.SHRIMP, false, 0.0)
 	order.remaining_wait_time = order._initial_wait_time * 0.9
-	# (80 - 25) * 0.7 = 38.5 → int -> 38
+	# (80 - 25) * 0.7 = 38.5 -> int -> 38
 	assert_eq(order.calculate_score(), 38)
 
 
 func test_score_vip_bonus_is_added_before_multiplier():
-	# VIP adds 50 flat. Verify that addition happens inside the parentheses
-	# that get multiplied, as the formula intends.
 	var order = SushiOrder.new(Types.SUSHI.SHRIMP, true, 0.0)
 	order.remaining_wait_time = order._initial_wait_time * 0.1  # best bracket
 	# (80 + 50 + 100) * 1.5 = 345
@@ -168,8 +137,6 @@ func test_score_vip_bonus_is_added_before_multiplier():
 
 
 func test_score_longer_prep_worth_more():
-	# base_score scales linearly with required_prep_time, so tuna should
-	# out-score cucumber at equal wait ratio.
 	var tuna = SushiOrder.new(Types.SUSHI.TUNA, false, 0.0)
 	var cucumber = SushiOrder.new(Types.SUSHI.CUCUMBER, false, 0.0)
 	tuna.remaining_wait_time = tuna._initial_wait_time * 0.1
@@ -177,18 +144,10 @@ func test_score_longer_prep_worth_more():
 	assert_gt(tuna.calculate_score(), cucumber.calculate_score())
 
 
-# ------------------------------------------------------------------
-# Icon path
-# ------------------------------------------------------------------
+# Icon path ---------------------------------------------------------------------------
+
 
 func test_get_icon_path_follows_naming_convention():
-	# This test doesn't assert the file exists (that's what the in-method
-	# assert does at runtime). We just confirm the path shape is correct so
-	# asset renames don't silently desync from the code.
-	#
-	# NOTE: get_icon_path() contains an `assert ResourceLoader.exists(...)`.
-	# When running tests without the actual assets present, this would trip.
-	# We compare the expected path rather than invoking get_icon_path().
 	var order = SushiOrder.new(Types.SUSHI.SALMON)
 	var expected = "res://assets/icons/salmon_sushi_icon.png"
 	var computed = "res://assets/icons/" + Types.SUSHI.keys()[order.sushi_type].to_lower() + "_sushi_icon.png"

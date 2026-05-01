@@ -16,4 +16,7 @@ func _connect_all_buttons(node: Node) -> void:
 
 
 func _on_button_pressed():
+	var start_time = Time.get_ticks_usec()
 	click_sfx.play()
+	var response_time = Time.get_ticks_usec() - start_time
+	print("Response time: %d μs" % response_time)

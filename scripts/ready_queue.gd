@@ -4,17 +4,13 @@ class_name ReadyQueue
 @export var _queue_item_scene: PackedScene
 @onready var _queue_container = $HBoxContainer/QueueBox/QueueContainer
 
-var current_algorithm: Types.ALGORITHM
-var queue: Array[SushiOrder] = []
-
-
 func is_empty() -> bool:
 	return _queue_container.get_child_count() == 0
 
 
-func get_next_order() -> SushiOrder:
+func pop_front() -> SushiOrder:
 	var queue_item: QueueItem = _queue_container.get_child(0)
-	queue_item.play_move_to_chef_animation()
+	queue_item.queue_free()
 	return queue_item.sushi_order
 
 
@@ -22,7 +18,13 @@ func add(order_to_add: SushiOrder) -> void:
 	var queue_item: QueueItem = _queue_item_scene.instantiate()
 	_queue_container.add_child(queue_item)
 	queue_item.create(order_to_add)
-	sort()
+
+
+func add_to_front(order_to_add: SushiOrder) -> void:
+	var queue_item: QueueItem = _queue_item_scene.instantiate()
+	_queue_container.add_child(queue_item)
+	_queue_container.move_child(queue_item, 0)
+	queue_item.create(order_to_add)
 
 
 func remove(order_to_remove: SushiOrder) -> void:
@@ -30,7 +32,7 @@ func remove(order_to_remove: SushiOrder) -> void:
 	queue_item.queue_free()
 
 
-func sort(algorithm_type: Types.ALGORITHM = current_algorithm) -> void:
+func sort(algorithm_type: Types.ALGORITHM) -> void:
 	# Pull data out of children, sort, then reorder nodes to match
 	var items: Array[QueueItem] = []
 	for child in _queue_container.get_children():

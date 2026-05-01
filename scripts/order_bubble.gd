@@ -7,7 +7,7 @@ signal timeout(order_bubble: OrderBubble)
 @onready var _visual_offset = $VisualOffset
 @onready var _bubble_image = $VisualOffset/BubbleImage
 @onready var _wait_time_progress_bar = $VisualOffset/WaitTimeProgressBar
-@onready var _wait_time_label = $VisualOffset/WaitTimeLabel
+@onready var _wait_time_label = $VisualOffset/WaitTimeProgressBar/WaitTimeLabel
 @onready var _sushi_icon = $VisualOffset/Content/SushiIcon
 @onready var _prep_time_label = $VisualOffset/Content/PrepTimeLabel
 @onready var _vip_icon = $VisualOffset/VIPIcon
@@ -28,9 +28,11 @@ func _ready() -> void:
 
 func _process(delta) -> void:
 	if sushi_order.is_being_prep:
+		_bubble_image.self_modulate = Color(0.651, 0.447, 1.0)
 		_prep_time_label.text = "%.1f" % sushi_order.get_remaining_prep_time() + "s"
 		if not _prep_tween: _prep_animation()
 	else:
+		_bubble_image.self_modulate = Color(1, 1, 1, 1)
 		sushi_order.remaining_wait_time -= delta
 		if _prep_tween:
 			_prep_tween.kill()
@@ -45,7 +47,7 @@ func _process(delta) -> void:
 		var wait_time_ratio = sushi_order.get_wait_time_ratio()
 		if wait_time_ratio < 0.3:
 			_wait_time_progress_bar.modulate = Color.RED
-			_bubble_image_opacity(30)
+			_bubble_image_opacity(50)
 		elif wait_time_ratio < 0.6:
 			_wait_time_progress_bar.modulate = Color.GOLD
 			_bubble_image_opacity(70)
@@ -58,25 +60,31 @@ func create(new_order: SushiOrder) -> void:
 	_prep_time_label.text = str(sushi_order.required_prep_time) + "s"
 	_sushi_icon.texture = load(sushi_order.get_icon_path())
 	_sushi_sprite.texture = load(sushi_order.get_icon_path())
-	if sushi_order.is_vip: _vip_icon.hide()
+	if sushi_order.is_vip: _vip_icon.show()
 	_wait_time_progress_bar.max_value = sushi_order.remaining_wait_time
 	_wait_time_progress_bar.value = sushi_order.remaining_wait_time
+	_wait_time_label.text = "%.1f" % sushi_order.remaining_wait_time
 	_wait_time_progress_bar.modulate = Color.GREEN
 	set_process(true)
 	_play_entry_animation()
 
 
 func complete() -> void:
+	_bubble_image.self_modulate = Color(1, 1, 1, 1)
+	if _prep_tween:
+			_prep_tween.kill()
+			_prep_tween = null
+	
 	set_process(false)
 	_sushi_sprite.visible = true
-	# 2. Pop the sprite with a little scale bounce
+	
 	var pop = create_tween()
 	pop.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	pop.tween_property(_sushi_sprite, "scale", Vector2(0.6, 0.6), 0.15)
 	pop.chain().tween_property(_sushi_sprite, "scale", Vector2(0.3, 0.3), 0.1)
 	await pop.finished
 	
-	# 3. Spawn particle at the sprite's global position
+	# Spawn particle at the sprite's global position
 	_sushi_sprite.visible = false
 	_customer_sprite.play("smile")
 	_customer_sprite.visible = true
@@ -114,8 +122,9 @@ func _prep_animation() -> void:
 	_prep_tween.tween_property(_sushi_icon, "rotation", deg_to_rad(5), 0.2)
 	_prep_tween.chain().tween_property(_sushi_icon, "rotation", deg_to_rad(-5), 0.2)
 	_prep_tween.chain().tween_property(_sushi_icon, "rotation", deg_to_rad(-0), 0.2)
-	_prep_tween.tween_property(self, "scale", scale * 1.01, 0.3)
+	_prep_tween.tween_property(self, "scale", scale * 1.05, 0.3)
 	_prep_tween.chain().tween_property(self, "scale", scale, 0.3)
+	
 
 
 func _leave_gracefully() -> void:

@@ -1,5 +1,5 @@
 extends HBoxContainer
-class_name ArrivalOrder
+class_name ArrivalOrders
 signal order_timeout(sushi_order: SushiOrder)
 
 
